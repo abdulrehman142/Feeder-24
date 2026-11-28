@@ -15,3 +15,5 @@ FEEDER24_submissions.zip
 .dvc/config.local
 /data
 /submissions
+MANIFEST.sha256
+dvc_dag.txt

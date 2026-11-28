@@ -1,10 +1,11 @@
 {
+  "phase": "optimized_v2",
   "all_15_windows_reran_from_desktop": true,
-  "seconds": 131.0038866996765,
+  "seconds": 126.83208894729614,
   "solver_runs": 75,
   "fallbacks": 0,
-  "optimal": 14,
   "critical_shedding": 0,
   "submission_checks": "passed",
-  "rule_tests": 6
+  "rule_tests": 6,
+  "visual_review": "passed"
 }

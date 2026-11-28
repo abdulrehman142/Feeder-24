@@ -1,61 +1,38 @@
 stages:
   prepare:
-    cmd: .venv/bin/python experiments.py prepare
+    cmd: .venv/bin/python -m feeder24.experiments prepare
     deps:
       - data
-      - pipeline.py
-      - advanced_features.py
-      - experiments.py
+      - src/feeder24/pipeline.py
+      - src/feeder24/advanced_features.py
+      - src/feeder24/experiments.py
     outs:
       - cache/features.parquet
       - cache/feature_metadata.json
-  compare:
-    cmd: .venv/bin/python experiments.py compare
+  evaluate:
+    cmd: .venv/bin/python -m feeder24.final_evaluation
     deps:
       - cache/features.parquet
       - cache/feature_metadata.json
       - data/train/task_a_labels.csv
-      - pipeline.py
-      - advanced_features.py
-      - experiment_models.py
-      - experiments.py
+      - src/feeder24/final_evaluation.py
+      - src/feeder24/experiment_models.py
+      - src/feeder24/advanced_features.py
+      - src/feeder24/pipeline.py
+      - src/feeder24/experiments.py
     params:
       - seed
-      - folds
-      - audit_start
-      - audit_end
-      - a_candidates
-      - b_candidates
-      - blend_weights
+      - final_evaluation
     outs:
-      - artifacts/optimized/models.pkl
-      - artifacts/optimized/selection.json:
-          cache: false
-      - artifacts/optimized/fold_metrics.csv:
-          cache: false
-      - artifacts/optimized/leaderboard_a.csv:
-          cache: false
-      - artifacts/optimized/leaderboard_b.csv:
-          cache: false
-      - artifacts/optimized/metrics.json:
-          cache: false
-      - artifacts/optimized/oof
-      - artifacts/optimized/audit_a.parquet
-      - artifacts/optimized/audit_b.parquet
-      - artifacts/optimized/may_full_forecasts.parquet
-      - artifacts/optimized/selected_b_oof.parquet
-    metrics:
-      - metrics_dvc.json:
-          cache: false
+      - artifacts/final_evaluation
   margin:
-    cmd: .venv/bin/python tune_margin.py
+    cmd: .venv/bin/python -m feeder24.tune_margin --comparison-dir artifacts/final_evaluation
     deps:
-      - tune_margin.py
-      - experiments.py
-      - optimizer.py
+      - src/feeder24/tune_margin.py
+      - src/feeder24/optimizer.py
       - data/feeders.csv
-      - artifacts/optimized/selected_b_oof.parquet
-      - artifacts/optimized/may_full_forecasts.parquet
+      - artifacts/final_evaluation/selected_b_oof.parquet
+      - artifacts/final_evaluation/may_full_forecasts.parquet
     params:
       - seed
       - margin_grid
@@ -65,30 +42,29 @@ stages:
       - artifacts/margin/scenario_costs.csv
       - artifacts/margin/comparison.csv:
           cache: false
-    metrics:
       - artifacts/margin/selection.json:
           cache: false
   predict:
-    cmd: .venv/bin/python mvp.py --data data --folder data/test --models artifacts/optimized/models.pkl --output submissions
+    cmd: .venv/bin/python -m feeder24.pipeline predict --data data --folder data/test --models artifacts/final_evaluation/models.pkl --output outputs/latest
     deps:
       - data
-      - pipeline.py
-      - advanced_features.py
-      - experiment_models.py
-      - optimizer.py
-      - mvp.py
-      - artifacts/optimized/models.pkl
+      - src/feeder24/pipeline.py
+      - src/feeder24/advanced_features.py
+      - src/feeder24/experiment_models.py
+      - src/feeder24/serialization.py
+      - src/feeder24/optimizer.py
+      - artifacts/final_evaluation/models.pkl
       - artifacts/margin/selection.json
     outs:
-      - submissions
+      - outputs/latest
   check:
-    cmd: .venv/bin/python check_outputs.py --report artifacts/submission_checks.json && .venv/bin/python test_rules.py
+    cmd: .venv/bin/python scripts/check_outputs.py --output outputs/latest --report reports/output_checks.json && .venv/bin/python -m unittest discover -s tests -p test_rules.py
     deps:
       - data
-      - submissions
-      - check_outputs.py
-      - test_rules.py
-      - optimizer.py
-    metrics:
-      - artifacts/submission_checks.json:
+      - outputs/latest
+      - scripts/check_outputs.py
+      - tests/test_rules.py
+      - src/feeder24/optimizer.py
+    outs:
+      - reports/output_checks.json:
           cache: false

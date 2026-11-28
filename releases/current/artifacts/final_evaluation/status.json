@@ -1,0 +1,26 @@
+{
+  "state": "complete",
+  "winners": {
+    "a": {
+      "task": "a",
+      "name": "ensemble",
+      "family": "Boosted ensemble",
+      "run_id": "8441061eefbf47b79c443a774b130ae3",
+      "n": 28588,
+      "days": 181,
+      "roc_auc": 0.7538420752208742,
+      "f1": 0.25772963213721506
+    },
+    "b": {
+      "task": "b",
+      "name": "ensemble",
+      "family": "Boosted ensemble",
+      "run_id": "19828f5006f2462ba26f62834044d071",
+      "n": 137312,
+      "days": 181,
+      "rmse_mw": 0.3563473685888694,
+      "r2": 0.9529256085455533
+    }
+  },
+  "final_experiment_id": "2"
+}

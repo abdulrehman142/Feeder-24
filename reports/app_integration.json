@@ -1,0 +1,12 @@
+{
+  "result": "passed",
+  "dataset_id": "073661207fe24a10b2923ccb78766b21",
+  "run_id": "e46c2d63e2db4b9483909fa72d0fcd2a",
+  "windows": 1,
+  "rows": {
+    "trip": 160,
+    "demand": 960,
+    "dispatch": 960
+  },
+  "critical_shed": 0
+}

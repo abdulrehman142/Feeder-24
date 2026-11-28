@@ -1,0 +1,2 @@
+export async function api<T>(path:string,options?:RequestInit):Promise<T>{const r=await fetch('/api'+path,options);if(!r.ok){let message=`Request failed (${r.status})`;try{const body=await r.json();message=typeof body.detail==='string'?body.detail:JSON.stringify(body.detail)}catch{}throw new Error(message)}return r.json()}
+export function post<T>(path:string,body?:unknown){return api<T>(path,{method:'POST',headers:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)})}

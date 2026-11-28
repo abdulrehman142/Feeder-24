@@ -1,34 +1,34 @@
 schema: '2.0'
 stages:
   prepare:
-    cmd: .venv/bin/python experiments.py prepare
+    cmd: .venv/bin/python -m feeder24.experiments prepare
     deps:
-    - path: advanced_features.py
-      hash: md5
-      md5: 2ef144102051755bcf66873ace4a0ae3
-      size: 4659
     - path: data
       hash: md5
       md5: 37f810f8284116f7ef4d25dd8948fdf4.dir
       size: 24617051
       nfiles: 17
-    - path: experiments.py
+    - path: src/feeder24/advanced_features.py
       hash: md5
-      md5: fd012948769a60f41f7b5f2e9e89952b
-      size: 10923
-    - path: pipeline.py
+      md5: 1f1ae79b17636a09e45d95535778bd14
+      size: 4787
+    - path: src/feeder24/experiments.py
       hash: md5
-      md5: b5c63d8420cc5086adf20af1ac2809ae
-      size: 14866
+      md5: f80d0cd610c0fcd3e51e9305ce9c7067
+      size: 10950
+    - path: src/feeder24/pipeline.py
+      hash: md5
+      md5: 1f3361c3d43d6200220d56718fa51c67
+      size: 19441
     outs:
     - path: cache/feature_metadata.json
       hash: md5
-      md5: 8bbb0f2f0a4063e567f7a41bd7f48095
-      size: 4247
+      md5: c196e5b7948bcb96a4732dbae57c190d
+      size: 4275
     - path: cache/features.parquet
       hash: md5
-      md5: ed0624a149eaed1671a0b45d405c0853
-      size: 29912938
+      md5: 72a7ad34232e36105b51134290138fca
+      size: 29917177
   compare:
     cmd: .venv/bin/python experiments.py compare
     deps:
@@ -177,32 +177,29 @@ stages:
       md5: 1f239b83d71803b9c4f8f5988c8513b5
       size: 313
   margin:
-    cmd: .venv/bin/python tune_margin.py
+    cmd: .venv/bin/python -m feeder24.tune_margin --comparison-dir 
+      artifacts/final_evaluation
     deps:
-    - path: artifacts/optimized/may_full_forecasts.parquet
+    - path: artifacts/final_evaluation/may_full_forecasts.parquet
       hash: md5
-      md5: 0d8d9d6f3e08865c0bf25a63140810a5
+      md5: d0c3789bec8cc1c6a00acbe611312858
       size: 370775
-    - path: artifacts/optimized/selected_b_oof.parquet
+    - path: artifacts/final_evaluation/selected_b_oof.parquet
       hash: md5
-      md5: 51c934bba854079f3afb669fde7ed748
-      size: 1178714
+      md5: 6bd9cda6860bc08c3ca846bcac5dc8d5
+      size: 1523330
     - path: data/feeders.csv
       hash: md5
       md5: 8e1bb46e0c94871740c412869aae0a17
       size: 1932
-    - path: experiments.py
-      hash: md5
-      md5: fd012948769a60f41f7b5f2e9e89952b
-      size: 10923
-    - path: optimizer.py
+    - path: src/feeder24/optimizer.py
       hash: md5
       md5: aaf336b0c5b8d59a5f6d738f3aab1eaa
       size: 5735
-    - path: tune_margin.py
+    - path: src/feeder24/tune_margin.py
       hash: md5
-      md5: 798075ab25cb0e82eedfcb2ec6d5c90f
-      size: 4339
+      md5: 8485c000a4f0b223ddef9c254c827d4c
+      size: 4580
     params:
       params.yaml:
         margin_grid:
@@ -221,87 +218,144 @@ stages:
     outs:
     - path: artifacts/margin/comparison.csv
       hash: md5
-      md5: 893a750af9d3a7ce883273760766e3d7
-      size: 407
+      md5: a8d63e297a5834e9cfe10533de9edf08
+      size: 412
     - path: artifacts/margin/scenario_costs.csv
       hash: md5
-      md5: bc8664c5ffe70258ccca558e906d1750
-      size: 164720
+      md5: 6666e7aec47fd0cf410101ebc5337bdb
+      size: 164785
     - path: artifacts/margin/selection.json
       hash: md5
-      md5: 6a82c79dc72e61ed2d22692301d9fb96
-      size: 491
+      md5: 74751856a7d3925e3d67d6f8ad52d66e
+      size: 541
   predict:
-    cmd: .venv/bin/python mvp.py --data data --folder data/test --models 
-      artifacts/optimized/models.pkl --output submissions
+    cmd: .venv/bin/python -m feeder24.pipeline predict --data data --folder 
+      data/test --models artifacts/final_evaluation/models.pkl --output 
+      outputs/latest
     deps:
-    - path: advanced_features.py
+    - path: artifacts/final_evaluation/models.pkl
       hash: md5
-      md5: 2ef144102051755bcf66873ace4a0ae3
-      size: 4659
+      md5: 591b9ce7d027432d650ac4d76a39e428
+      size: 10256939
     - path: artifacts/margin/selection.json
       hash: md5
-      md5: 6a82c79dc72e61ed2d22692301d9fb96
-      size: 491
-    - path: artifacts/optimized/models.pkl
-      hash: md5
-      md5: cabd5ed70b2be478f699f047bc8d7d9d
-      size: 6806454
+      md5: 74751856a7d3925e3d67d6f8ad52d66e
+      size: 541
     - path: data
       hash: md5
       md5: 37f810f8284116f7ef4d25dd8948fdf4.dir
       size: 24617051
       nfiles: 17
-    - path: experiment_models.py
+    - path: src/feeder24/advanced_features.py
       hash: md5
-      md5: 529b2c4f1a7f5c85ce801edaeb288969
-      size: 2644
-    - path: mvp.py
+      md5: 1f1ae79b17636a09e45d95535778bd14
+      size: 4787
+    - path: src/feeder24/experiment_models.py
       hash: md5
-      md5: 9c3b45720f35f251f90a134f259b16c7
-      size: 5831
-    - path: optimizer.py
+      md5: 2c45c73a439a7d87732622e35a7d12ee
+      size: 5231
+    - path: src/feeder24/optimizer.py
       hash: md5
       md5: aaf336b0c5b8d59a5f6d738f3aab1eaa
       size: 5735
-    - path: pipeline.py
+    - path: src/feeder24/pipeline.py
       hash: md5
-      md5: b5c63d8420cc5086adf20af1ac2809ae
-      size: 14866
+      md5: 1f3361c3d43d6200220d56718fa51c67
+      size: 19441
+    - path: src/feeder24/serialization.py
+      hash: md5
+      md5: b9988abe3dca9c68d519ae34b0033407
+      size: 439
     outs:
-    - path: submissions
+    - path: outputs/latest
       hash: md5
-      md5: 88f00ee5ccc6dd4172145c32c8e2f2e6.dir
-      size: 6142719
-      nfiles: 6
+      md5: c06e7524025d40ff83eb23233669c9dd.dir
+      size: 571698
+      nfiles: 5
   check:
-    cmd: .venv/bin/python check_outputs.py --report 
-      artifacts/submission_checks.json && .venv/bin/python test_rules.py
+    cmd: .venv/bin/python scripts/check_outputs.py --output outputs/latest 
+      --report reports/output_checks.json && .venv/bin/python -m unittest 
+      discover -s tests -p test_rules.py
     deps:
-    - path: check_outputs.py
-      hash: md5
-      md5: 17f9bc704f4b013e24d6606c0f66e296
-      size: 1533
     - path: data
       hash: md5
       md5: 37f810f8284116f7ef4d25dd8948fdf4.dir
       size: 24617051
       nfiles: 17
-    - path: optimizer.py
+    - path: outputs/latest
+      hash: md5
+      md5: c06e7524025d40ff83eb23233669c9dd.dir
+      size: 571698
+      nfiles: 5
+    - path: scripts/check_outputs.py
+      hash: md5
+      md5: f58cd879afd8699998f384d57c9cceef
+      size: 1539
+    - path: src/feeder24/optimizer.py
       hash: md5
       md5: aaf336b0c5b8d59a5f6d738f3aab1eaa
       size: 5735
-    - path: submissions
+    - path: tests/test_rules.py
       hash: md5
-      md5: 88f00ee5ccc6dd4172145c32c8e2f2e6.dir
-      size: 6142719
-      nfiles: 6
-    - path: test_rules.py
-      hash: md5
-      md5: 89fbc4915f3c0bfe2f228bff5b1a5638
-      size: 1912
+      md5: 1c699e1d5efef4b58f979193847d8605
+      size: 1921
     outs:
-    - path: artifacts/submission_checks.json
+    - path: reports/output_checks.json
       hash: md5
-      md5: a15f751d7670f8560ad615ab8e6d81c0
+      md5: be734bea1014db3e3ddbbf6d08da30d7
       size: 209
+  evaluate:
+    cmd: .venv/bin/python -m feeder24.final_evaluation
+    deps:
+    - path: cache/feature_metadata.json
+      hash: md5
+      md5: c196e5b7948bcb96a4732dbae57c190d
+      size: 4275
+    - path: cache/features.parquet
+      hash: md5
+      md5: 72a7ad34232e36105b51134290138fca
+      size: 29917177
+    - path: data/train/task_a_labels.csv
+      hash: md5
+      md5: 5d2a451888fe3e02c097259509a8a2f7
+      size: 1609843
+    - path: src/feeder24/advanced_features.py
+      hash: md5
+      md5: 1f1ae79b17636a09e45d95535778bd14
+      size: 4787
+    - path: src/feeder24/experiment_models.py
+      hash: md5
+      md5: 2c45c73a439a7d87732622e35a7d12ee
+      size: 5231
+    - path: src/feeder24/experiments.py
+      hash: md5
+      md5: f80d0cd610c0fcd3e51e9305ce9c7067
+      size: 10950
+    - path: src/feeder24/final_evaluation.py
+      hash: md5
+      md5: 1beed6fc5398663d93b601cd7f4b49e2
+      size: 11432
+    - path: src/feeder24/pipeline.py
+      hash: md5
+      md5: 1f3361c3d43d6200220d56718fa51c67
+      size: 19441
+    params:
+      params.yaml:
+        final_evaluation:
+          months:
+          - '2025-08-01'
+          - '2025-10-01'
+          - '2025-12-01'
+          - '2026-02-01'
+          - '2026-04-01'
+          - '2026-06-01'
+          classification_policy: Highest ROC-AUC among models within 2% of best 
+            F1
+          official_metrics_only: true
+        seed: 20261128
+    outs:
+    - path: artifacts/final_evaluation
+      hash: md5
+      md5: 7a17173da91d7f3c33c7b84a2076b44c.dir
+      size: 23863201
+      nfiles: 19

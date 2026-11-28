@@ -1,0 +1,26 @@
+{
+  "winners": {
+    "a": {
+      "task": "a",
+      "name": "ensemble",
+      "family": "Boosted ensemble",
+      "run_id": "5af1c7037b594c819c30cc059786aace",
+      "n": 28588,
+      "days": 181,
+      "roc_auc": 0.7538420752208742,
+      "f1": 0.25772963213721506
+    },
+    "b": {
+      "task": "b",
+      "name": "ensemble",
+      "family": "Boosted ensemble",
+      "run_id": "7f37c595cd87467a9caaafbe6e33c9b2",
+      "n": 137312,
+      "days": 181,
+      "rmse_mw": 0.3563473685888694,
+      "r2": 0.9529256085455533
+    }
+  },
+  "classification_rule": "Highest ROC-AUC among candidates within 2% of the best F1; no hidden weighting is invented.",
+  "regression_rule": "Lowest pooled out-of-time RMSE; R\u00b2 also reported."
+}

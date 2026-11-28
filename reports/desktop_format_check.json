@@ -1,0 +1,27 @@
+{
+  "submission_a.csv": {
+    "columns": [
+      "row_id",
+      "trip_prob",
+      "trip_flag"
+    ],
+    "rows": 2400,
+    "valid": true
+  },
+  "submission_b.csv": {
+    "columns": [
+      "row_id",
+      "demand_mw"
+    ],
+    "rows": 14400,
+    "valid": true
+  },
+  "submission_c.csv": {
+    "columns": [
+      "row_id",
+      "shed"
+    ],
+    "rows": 14400,
+    "valid": true
+  }
+}

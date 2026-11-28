@@ -4,3 +4,10 @@ mlartifacts/
 history/
 __pycache__/
 *.log
+frontend/node_modules/
+frontend/.npm-cache/
+frontend/frames/
+frontend/work/
+runtime/
+logs/
+*.egg-info/

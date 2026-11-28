@@ -1,0 +1,10 @@
+{
+  "a": {
+    "sample_rows": 2000,
+    "max_absolute_prediction_difference": 0.0
+  },
+  "b": {
+    "sample_rows": 2000,
+    "max_absolute_prediction_difference": 0.0
+  }
+}

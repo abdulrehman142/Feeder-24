@@ -1,97 +1,116 @@
-# FEEDER-24
+# FEEDER — Grid intelligence
 
-Leakage-safe trip prediction, uninterrupted-demand forecasting and pickup-aware load-shedding optimization. All development used the supplied competition archive; no external data or leaderboard scores were used.
+A React + TypeScript control room backed by FastAPI, trained demand/trip models, and a pickup-aware dispatch optimizer. The project lives in `~/Desktop/Feeder-24`.
 
-## Results
+## Open the app
 
-Candidates were selected on September 2025, January 2026, March 2026 and May 2026. Cutoffs were calibrated on the first three blocks and evaluated on May. June was previously inspected during baseline work: it is an **audit set**, not a fresh untouched holdout, and was excluded from the new model selection.
+Double-click **Start.command**, then open **http://127.0.0.1:8000**. The backend serves the built React application and API together. The old static dashboard and port-8765 server have been removed.
 
-| June audit metric | Original baseline | Selected ensemble |
-|---|---:|---:|
-| Trip ROC-AUC | 0.79074 | **0.79646** |
-| Trip F1 | 0.33995 | **0.35388** |
-| Demand RMSE (MW) | 0.50287 | **0.48073** |
-| Demand R² | 0.92922 | **0.93531** |
+The opening view uses the supplied 300-frame sequence, tied to scroll progress. Browser-ready WebP derivatives load progressively with bounded decoded-frame and pending-request caches. Reduced-motion preferences receive a static frame. Original PNGs remain in `frontend/frames/` locally and are excluded from Git.
 
-Demand scores cover 20,180 clean observed hours, not latent demand during outages. Trip scores cover 4,800 blocks, including 468 positives. Pooled development demand RMSE improved from 0.35166 to 0.33829 MW. Local results cannot establish the hidden leaderboard optimum.
+The application provides:
 
-The selected classifier blends 75% original CatBoost with 25% richer-feature LightGBM, using a 0.10 cutoff. The forecaster blends 50% richer CatBoost with 50% residual LightGBM. Four single models per task and fixed cross-family blends were compared. Configuration and ranking tables are in `params.yaml` and `artifacts/optimized/leaderboard_*.csv`.
+- Station/day views, demand forecasts and feeder-level six-hour trip probabilities.
+- Pickup-aware dispatch scenarios with adjustable reserve and saving as a new run.
+- Dataset ZIP upload, asynchronous saved-model inference, progress and persistent run history.
+- CSV exports with correct competition IDs and schemas.
+- A Model Lab that links to the **final comparison in MLflow**, without presenting historical comparison scores in the app.
 
-## Use the Desktop project
+## Final comparison and selected models
 
-This project lives in `~/Desktop/Feeder-24`, with the local environment installed.
+Open the Model Lab, then **Open final comparison**. The filtered MLflow experiment is **FEEDER24 — Final comparison — Official metrics**. It contains fresh out-of-time evaluations and final summary rows, using ROC-AUC/F1 for classification and RMSE/R² for regression. Historical research and synthetic stress experiments are separate.
 
-- Double-click `run.command` to run genuine inference on `data/test` and regenerate all three CSVs and the report.
-- Open `submissions/control_room.html`, or start `dashboard.command` and visit http://127.0.0.1:8765/submissions/control_room.html.
-- Start `mlflow.command` and visit http://127.0.0.1:5001 to compare experiments. Both servers may already be running in the development session; stop the existing instance before starting another on the same port.
-- Run `./run.command /absolute/path/to/new/test/folder` to process a new folder with the same schema. No manual retraining or copied predictions are used.
+Selected final pipelines:
 
-The finalized outputs contain 2,400 trip rows and 14,400 rows each for demand and shedding. No critical feeder is deliberately shed.
+- **Task A:** 75% CatBoost original-feature model + 25% richer-feature LightGBM.
+- **Task B:** 37.5% richer CatBoost + 37.5% residual LightGBM + 25% XGBoost.
+- **Task C:** 24-hour finite-state MILP with restoration pickup, critical protection and soft outage penalties; 3% reserve selected in development-derived diagnostic scenarios.
 
-## After cloning
+Linear/logistic baselines, XGBoost, LightGBM and CatBoost were compared. Random Forest and TabPFN were deferred after scope was narrowed. No unexecuted model is assigned a score.
 
-Python 3.12 is the tested runtime. The project is tested on macOS ARM64. LightGBM may require a platform OpenMP runtime on other systems.
+The broad backtest covers six full target months (181 days), with 28,588 trip blocks and 137,312 usable demand observations. Every scored month follows its training cutoff. First-fold cutoffs use an inner historical calibration period; later cutoffs use earlier out-of-time predictions. Some periods had previously been inspected: this is a broad rolling backtest, not a new untouched holdout. Selected pipelines are then refit on all historical training data.
+
+The supplied 15 test windows are **unlabeled**. All 2,400 trip rows and 14,400 demand/dispatch rows were inferred and checked, but true test scores cannot be computed. True latent outage demand and historical station supply are unavailable, so an official Total Replay Cost is not invented. The Task C final MLflow record explicitly marks that score unavailable. Synthetic replay costs remain in their separate QA experiment.
+
+## Final submission copies
+
+The current good set is frozen in:
+
+- Desktop: `submission_a.csv`, `submission_b.csv`, `submission_c.csv`.
+- Project working results: `outputs/reference/`.
+- Frozen release: `releases/final_submission/`.
+- ZIP: `releases/FEEDER24_submissions.zip`.
+
+All copies have identical recorded hashes. `releases/final_submission/manifest.json` links the files to the pinned model artifact stored alongside it. Later research reruns do not replace the active release. `python scripts/freeze_exports.py --desktop` validates/synchronizes that set; it refuses to silently replace frozen files with different predictions. No public leaderboard feedback was used for tuning. Submitting a new model requires an explicit reviewed promotion, not automatic replacement during experiments.
+
+## Project layout
+
+```text
+Feeder-24/
+├── Start.command                 # One app launcher
+├── frontend/                     # React, styles, scroll sequence
+│   ├── src/
+│   ├── public/sequence/           # Browser-ready frames
+│   └── frames/                    # Local original frames; ignored
+├── backend/                      # FastAPI endpoints and local job/run storage
+├── src/feeder24/                  # Features, models, evaluations and optimizer
+├── scripts/                      # Launch, restore, export and stress tools
+├── tests/                        # API, rule, time-boundary and schema tests
+├── data/                         # Supplied CSVs, tracked by DVC
+├── dataset/                      # Original-data archive for local restoration
+├── artifacts/                    # Model artifacts and recorded evaluations
+├── reports/                      # QA results and provenance
+├── outputs/reference/            # Current validated CSVs
+├── releases/                     # Model snapshots and final exports
+├── logs/                         # Local logs; ignored
+├── runtime/                      # Uploads, saved plans/runs and SQLite; ignored
+├── params.yaml
+├── dvc.yaml
+└── requirements-lock.txt
+```
+
+## Setup after cloning
+
+Python 3.12 and Node.js 22 are tested. No external datasets are fetched.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-lock.txt
-python restore_data.py
-python restore_champion.py
-python mvp.py --data data --folder data/test --models artifacts/optimized/models.pkl --output submissions
+python -m pip install -e .
+python scripts/restore_data.py
+python scripts/restore_champion.py
+npm ci --prefix frontend --cache frontend/.npm-cache
+npm run build --prefix frontend
+python scripts/start_app.py
 ```
 
-`dataset/FEEDER-24_data.zip` contains the supplied CSVs and requires no external download. `release/` contains the checked champion models, comparison tables, reserve selection and generated outputs for a quick start. The original baseline remains in `artifacts/models.pkl` and `artifacts/metrics.json`; current results and model selection are under `artifacts/optimized/`. Raw data, caches, the local environment and the MLflow database are excluded from Git. The model snapshot in `release/` is independent of DVC's ignored working outputs.
+`releases/current/` contains the selected model snapshot and checked reference outputs for a quick start. The local virtual environment, caches, database, logs and original 768 MB PNG sequence are not committed. The optimized sequence is included so the frontend builds without the original PNGs.
 
-## Reproduce and compare
+For frontend development, run `npm run dev --prefix frontend` with FastAPI on port 8000; Vite proxies `/api`. The generated app is not a hosted cloud deployment and has no connection to physical switchgear.
+
+## Reproduce and track
 
 ```sh
 source .venv/bin/activate
-./dvc.command repro
-./dvc.command metrics show
-./dvc.command params diff
-./dvc.command exp show
+scripts/dvc.command repro
+scripts/dvc.command status
+scripts/dvc.command exp show
 ```
 
-`dvc.yaml` defines prepare → compare → margin → predict → check. `data.dvc` hashes the supplied data; `dvc.lock` records the executed dependencies, parameters and outputs. DVC caches remain inside this project. No external DVC storage remote is configured; the bundled archive and executable pipeline allow rebuilding locally.
+The active DVC pipeline is prepare → evaluate → margin → predict → check. Fresh DVC predictions go to `outputs/latest/`; the frozen reference/Desktop release is protected from research reruns. `data.dvc` and `dvc.lock` record input/output hashes and parameters. No external DVC storage remote is required: supplied inputs are restored from `dataset/FEEDER-24_data.zip`. MLflow runs are local in `mlflow.db`; use `scripts/mlflow.command` to start its UI on port 5001. Saved final metrics can be restored into a fresh local MLflow database after cloning with `python scripts/import_tracking.py`; imported records are explicitly labeled historical, not new fits.
 
-For a new tracked experiment:
+## Robustness and tests
 
 ```sh
-./dvc.command exp run -n my-comparison
-./dvc.command exp show
+python -m unittest discover -s tests
+python tests/test_advanced.py
+python scripts/smoke_test_app.py       # Requires the live app
+python scripts/stress_test.py
 ```
 
-Edit `params.yaml` first to change candidates, blend weights or the reserve grid. Do not select parameters using test scores or repeatedly promote changes based on June. Updated data/configuration runs create fresh MLflow records. Original training/comparison took 829 seconds; runtime depends on hardware and matrix size. Time-limited MILP incumbents can vary slightly between runs.
+Synthetic QA uses six raw-data scenarios: clean data, missing readings, mixed time formats, scale/duplicate corruption, extreme forecast weather and zero supply. A separate 100,000-row perturbed feature batch checks finite probabilities and nonnegative demand. These are diagnostic tests, not training data or hidden-score estimates. ZIP traversal rejection, margin ranges, missing runs, saved-plan exports and exhaustive small-case optimizer checks are also tested.
 
-MLflow recorded 65 original runs: fold fits, candidate selection, June audit, the full comparison and reserve scenarios. Runs include parameters, metrics, phase/provenance tags and importance artifacts; selected models and comparison files are logged as artifacts. A portable result snapshot is `artifacts/optimized/mlflow_runs.csv`. After cloning, optionally run `python import_tracking.py` to display those recorded metrics in a fresh MLflow database, explicitly tagged as historical imports. This does not retrain models.
+Timestamp parsing supports naive UTC/Z meters and naive/offset PKT local logs, mixed ISO/day-first dates and clock values with/without seconds. Window bounds are checked before dense feature allocation. Forecast input tables are read/grouped once instead of repeatedly rereading the entire dataset per window. Point-in-time mutation and seven-day-history equivalence checks pass. Historical complaints remain excluded.
 
-MLflow follows its [local database workflow](https://mlflow.org/docs/latest/ml/tracking/tutorials/local-database/). DVC stages follow the [pipeline specification](https://doc.dvc.org/user-guide/pipelines/defining-pipelines).
-
-## Data and feature contract
-
-Meters are converted UTC → PKT. Duplicate feeder/timestamp keys are aggregated by median. A fixed scale-separation rule divides loads above 100 by 1,000: 35,797 rows on seven feeders. Training has 2,273 duplicate keys, 4,742 missing active readings and 4,271 unlogged zero-load hours; test has 495 duplicate keys. Trip labels exactly match logged trip starts. Inactive, outage-overlapping, restoration-buffer, nonpositive and voltage-invalid readings are excluded as demand targets, leaving 360,886 clean observations.
-
-Every dynamic feature is frozen at midnight and uses at most seven historical days. Each test window is processed independently. Features include same-hour lags, voltage stress, trip/restoration recency, completed-trip duration, load trends and station trip history. Future meter/trip mutation and seven-day-history equivalence tests pass. A boundary guard prevents logs ending before a window from contaminating its restoration mask.
-
-Complaints are excluded because archival training counts cannot be established as available at midnight. Target-day weather is an allowed input; training observed weather remains a better-information proxy for test forecasts. Structural-change candidates are reported without inventing feeder reassignment history.
-
-## Reserve and replay limitations
-
-A finite-state MILP models 24-hour schedules, capped restoration pickup, critical protection, breaker overload and soft six-hour daily/two-hour consecutive penalties. Each station/day has a two-second solve budget with a greedy fallback.
-
-The 3% reserve minimizes mean cost across 360 bootstrap scenarios with synthetic supply ratios 70%, 85% and 100%. Error samples come from 2,567 complete station-hours in the first three development blocks; forecast trajectories come from two May days. Six reserves (0%, 3%, 5%, 8%, 10%, 15%) were compared. Mean scenario cost is 1,256.32 at 3%, versus 1,300.04 at 8%; the cluster-bootstrap interval for the difference includes zero. This is weak scenario evidence, not an observed Task C improvement. Missing latent demand and historical supply prevent true cost validation. Complete-observation errors are also selection-biased, and the scenarios do not capture every temporal dependence.
-
-Daily/run limits are interpreted as deliberate shedding; breaker interruptions do not advance the pickup streak. Confirm the treatment of breaker interruptions against an official scorer if supplied. The replay tests validate this documented interpretation, not an unavailable official implementation.
-
-## Checks and source
-
-```sh
-python test_rules.py
-python test_advanced.py
-python check_outputs.py --report artifacts/submission_checks.json
-```
-
-`test_rules.py` includes six rule/optimization tests and exhaustive enumeration on a small instance. `test_advanced.py` requires prepared features and verifies causality/window equivalence. `test_report.cjs` optionally checks report logic with Node.js. The dashboard was visually inspected with the chart and station/date filters verified. See `MODEL_CARD.md`, `metrics_dvc.json`, the audit JSON files and comparison tables for measured findings.
-
-![Visually reviewed control-room chart](artifacts/dashboard_review.png)
+Known limits: observed training weather is a proxy for forecast weather; clean demand targets are non-randomly observed; synthetic scenarios do not establish generalization; optimizer incumbents can vary under their time limits. Daily/run penalties are interpreted as deliberate shedding, pending an official scorer's clarification. No finite test suite can guarantee absence of overfitting, underfitting or all unknown evaluator failures.

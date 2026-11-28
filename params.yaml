@@ -105,5 +105,17 @@
     1.0
   ],
   "margin_method": "paired-complete-station-hours",
-  "solver_seconds": 2.0
+  "solver_seconds": 2.0,
+  "final_evaluation": {
+    "months": [
+      "2025-08-01",
+      "2025-10-01",
+      "2025-12-01",
+      "2026-02-01",
+      "2026-04-01",
+      "2026-06-01"
+    ],
+    "classification_policy": "Highest ROC-AUC among models within 2% of best F1",
+    "official_metrics_only": true
+  }
 }

@@ -1,0 +1,6 @@
+export type Hour={hour:number;label:string;demand:number;supply:number;draw:number;unserved:number;overload:boolean};
+export type Feeder={id:string;category:string;critical:boolean;capacity:number;priority:number;max_risk:number;flagged:boolean;peak:number;shed_hours:number;energy:number;risk:{block:number;probability:number;flag:number}[];hours:{hour:number;demand:number;draw:number;shed:number}[]};
+export type Overview={station:string;date:string;run_id:string;hours:Hour[];feeders:Feeder[];stations:{id:string;peak:number;peak_supply:number;deficit_hours:number}[];summary:{peak_demand:number;peak_supply:number;energy:number;shed_hours:number;unserved_energy:number;at_risk:number;critical_shed:number;overload_hours:number;forecast_cost:number}};
+export type ModelRow={task:string;name:string;family:string;status:string;source:string;eligible:boolean;auc?:number;f1?:number;rmse?:number;threshold?:number;score:number};
+export type Models={state:string;models:ModelRow[];omitted:Record<string,string>;protocol:string;current?:string;winners?:Record<string,ModelRow>;audit?:Record<string,Record<string,number>>};
+export type Job={id:string;name:string;kind:string;state:string;dataset?:string;created:string;progress:number;message?:string;error?:string};

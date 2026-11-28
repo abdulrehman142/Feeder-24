@@ -1,0 +1,14 @@
+{
+  "unit_tests": 22,
+  "api_tests": 8,
+  "contract_tests": 8,
+  "optimizer_rule_tests": 6,
+  "future_data_invariance": "passed",
+  "seven_day_feature_equivalence": "passed",
+  "synthetic_scenarios": 6,
+  "perturbed_rows": 100000,
+  "api_new_window_inference": "passed",
+  "desktop_exports": "validated and frozen",
+  "scroll_animation": "visually verified frame progression",
+  "react_build": "passed"
+}

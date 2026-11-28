@@ -33,5 +33,6 @@ frontend/.npm-cache/
 
 /logs/
 /releases/*.zip
+/T25_SUBMIT/*.zip
 
 /releases/CONTENTS.sha256

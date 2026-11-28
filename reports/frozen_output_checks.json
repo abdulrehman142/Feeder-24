@@ -1,0 +1,16 @@
+{
+  "a": {
+    "rows": 2400,
+    "valid": true
+  },
+  "b": {
+    "rows": 14400,
+    "valid": true
+  },
+  "shed_feeder_hours": 1945,
+  "critical_shedding": 0,
+  "c": {
+    "rows": 14400,
+    "valid": true
+  }
+}

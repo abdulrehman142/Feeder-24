@@ -7,7 +7,7 @@ def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def main():
  p=argparse.ArgumentParser();p.add_argument('--desktop',action='store_true');args=p.parse_args()
  source=ROOT/'outputs/reference';model=ROOT/'releases/final_submission/models.pkl';dest=ROOT/'releases/final_submission';dest.mkdir(parents=True,exist_ok=True)
- check(ROOT/'data',source,ROOT/'reports/output_checks.json')
+ check(ROOT/'data',source,ROOT/'reports/frozen_output_checks.json')
  info=json.loads((source/'model_info.json').read_text());assert info['sha256']==digest(model),'Forecasts do not match the selected final model artifact.'
  files={f'submission_{t}.csv':digest(source/f'submission_{t}.csv') for t in ['a','b','c']}
  manifest=dest/'manifest.json'

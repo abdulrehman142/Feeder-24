@@ -1,0 +1,109 @@
+{
+  "seed": 20261128,
+  "folds": [
+    {
+      "name": "september",
+      "start": "2025-09-01",
+      "end": "2025-10-01"
+    },
+    {
+      "name": "january",
+      "start": "2026-01-01",
+      "end": "2026-02-01"
+    },
+    {
+      "name": "march",
+      "start": "2026-03-01",
+      "end": "2026-04-01"
+    },
+    {
+      "name": "may",
+      "start": "2026-05-01",
+      "end": "2026-06-01"
+    }
+  ],
+  "audit_start": "2026-06-01",
+  "audit_end": "2026-07-01",
+  "a_candidates": [
+    {
+      "name": "cat_original",
+      "backend": "cat",
+      "rich": false,
+      "iterations": 500,
+      "depth": 6
+    },
+    {
+      "name": "cat_rich",
+      "backend": "cat",
+      "rich": true,
+      "iterations": 650,
+      "depth": 6
+    },
+    {
+      "name": "cat_weighted",
+      "backend": "cat",
+      "rich": true,
+      "iterations": 650,
+      "depth": 6,
+      "weight": "sqrt"
+    },
+    {
+      "name": "lgb_rich",
+      "backend": "lgb",
+      "rich": true,
+      "iterations": 700,
+      "leaves": 23
+    }
+  ],
+  "b_candidates": [
+    {
+      "name": "cat_original",
+      "backend": "cat",
+      "rich": false,
+      "iterations": 500,
+      "depth": 6
+    },
+    {
+      "name": "cat_rich",
+      "backend": "cat",
+      "rich": true,
+      "iterations": 700,
+      "depth": 7
+    },
+    {
+      "name": "lgb_direct",
+      "backend": "lgb",
+      "rich": true,
+      "iterations": 900,
+      "leaves": 31
+    },
+    {
+      "name": "lgb_residual",
+      "backend": "lgb",
+      "rich": true,
+      "iterations": 900,
+      "leaves": 31,
+      "residual": true
+    }
+  ],
+  "blend_weights": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "margin_grid": [
+    0,
+    0.03,
+    0.05,
+    0.08,
+    0.1,
+    0.15
+  ],
+  "margin_scenarios": [
+    0.7,
+    0.85,
+    1.0
+  ],
+  "margin_method": "paired-complete-station-hours",
+  "solver_seconds": 2.0
+}

@@ -1,0 +1,10 @@
+{
+  "all_15_windows_reran_from_desktop": true,
+  "seconds": 131.0038866996765,
+  "solver_runs": 75,
+  "fallbacks": 0,
+  "optimal": 14,
+  "critical_shedding": 0,
+  "submission_checks": "passed",
+  "rule_tests": 6
+}

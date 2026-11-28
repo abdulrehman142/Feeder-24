@@ -1,0 +1,75 @@
+{
+  "audit": {
+    "a": {
+      "auc": 0.7964595615218885,
+      "f1": 0.3538812785388128,
+      "positives": 468,
+      "n": 4800
+    },
+    "b": {
+      "rmse": 0.48072587691166796,
+      "r2": 0.9353133556128396,
+      "n": 20180
+    }
+  },
+  "baseline_audit": {
+    "a": {
+      "auc": 0.7907388663967612,
+      "f1": 0.33994638069705096,
+      "positives": 468,
+      "n": 4800
+    },
+    "b": {
+      "rmse": 0.5028697067424431,
+      "r2": 0.9292167384051488,
+      "n": 20180
+    }
+  },
+  "selection": {
+    "a": {
+      "candidate": "cat_original_0.75+lgb_rich_0.25",
+      "mean_auc": 0.7486752939198067,
+      "may_auc": 0.7977771164950882,
+      "may_f1": 0.324553950722175,
+      "threshold": 0.09999999999999999,
+      "selection_score": 0.5366146223209909,
+      "members": [
+        "cat_original",
+        "lgb_rich"
+      ],
+      "weights": [
+        0.75,
+        0.25
+      ]
+    },
+    "b": {
+      "candidate": "cat_rich_0.5+lgb_residual_0.5",
+      "pooled_rmse": 0.3382943027209805,
+      "mean_fold_rmse": 0.3366057071808005,
+      "selection_score": -0.3382943027209805,
+      "members": [
+        "cat_rich",
+        "lgb_residual"
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ]
+    },
+    "protocol": {
+      "development": [
+        "september",
+        "january",
+        "march",
+        "may"
+      ],
+      "cutoff_calibration": "September/January/March",
+      "classification_objective": "equal weight mean development AUC and May F1",
+      "regression_objective": "pooled development RMSE",
+      "june_status": "previously inspected audit; never used for selection",
+      "parent_run_id": "854788776c6443228ba1e7fa98b4cb8d"
+    }
+  },
+  "comparison_seconds": 828.9671719074249,
+  "model_bytes": 6806454
+}

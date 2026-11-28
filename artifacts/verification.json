@@ -1,0 +1,35 @@
+{
+  "logistic_final": {
+    "auc": 0.7418786648357285,
+    "f1": 0.3293010752688172,
+    "positives": 468,
+    "n": 4800
+  },
+  "constant_final_auc": 0.5,
+  "future_meter_invariance": "passed",
+  "task_c_true_replay": "Not identifiable: training station supply and latent demand during outages are not provided.",
+  "complete_station_hours": 488,
+  "station_relative_underprediction_quantiles": {
+    "0.5": -0.043104078484460066,
+    "0.9": 0.026770377800691247,
+    "0.95": 0.0725840306139048,
+    "0.99": 0.1848195629974574
+  },
+  "temperature_sensitivity_c": {
+    "-2": {
+      "rmse": 0.49573344193734187,
+      "r2": 0.9312114656073327,
+      "n": 20180
+    },
+    "0": {
+      "rmse": 0.5028697067424431,
+      "r2": 0.9292167384051488,
+      "n": 20180
+    },
+    "2": {
+      "rmse": 0.5834553393396266,
+      "r2": 0.9047127355597698,
+      "n": 20180
+    }
+  }
+}

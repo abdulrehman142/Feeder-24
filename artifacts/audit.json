@@ -1,0 +1,436 @@
+{
+  "raw_rows": 456963,
+  "duplicate_keys": 2273,
+  "kw_rows": 35797,
+  "negative_loads": 0,
+  "kw_by_feeder": {
+    "F04": {
+      "rows": "5502",
+      "start": "2025-03-01 00:00:00",
+      "end": "2025-11-01 04:00:00"
+    },
+    "F05": {
+      "rows": "4354",
+      "start": "2025-03-01 00:00:00",
+      "end": "2025-09-08 22:00:00"
+    },
+    "F13": {
+      "rows": "5576",
+      "start": "2025-03-01 01:00:00",
+      "end": "2025-10-27 12:00:00"
+    },
+    "F15": {
+      "rows": "7282",
+      "start": "2025-03-01 00:00:00",
+      "end": "2026-01-21 17:00:00"
+    },
+    "F24": {
+      "rows": "3876",
+      "start": "2025-03-01 00:00:00",
+      "end": "2025-08-21 04:00:00"
+    },
+    "F26": {
+      "rows": "4905",
+      "start": "2025-03-01 00:00:00",
+      "end": "2025-10-26 01:00:00"
+    },
+    "F33": {
+      "rows": "4302",
+      "start": "2025-03-01 00:00:00",
+      "end": "2025-09-21 08:00:00"
+    }
+  },
+  "missing_active_readings": 4742,
+  "invalid_intervals": 0,
+  "outage_hours": 49829,
+  "pickup_mask_hours": 56319,
+  "clean_targets": 360886,
+  "zero_unlogged": 4271,
+  "label_log_disagreements": 0,
+  "positive_rate": 0.05298281356109283,
+  "complaints_by_label": {
+    "0": {
+      "mean": 2.1863062814590086,
+      "median": 2.0,
+      "max": 22
+    },
+    "1": {
+      "mean": 6.6655163914222335,
+      "median": 6.0,
+      "max": 28
+    }
+  },
+  "active_feeders_by_day": {
+    "39": 337,
+    "40": 150
+  },
+  "schema": {
+    "calendar.csv": {
+      "rows": 640,
+      "columns": [
+        "date",
+        "is_holiday",
+        "ramadan"
+      ]
+    },
+    "feeders.csv": {
+      "rows": 40,
+      "columns": [
+        "feeder_id",
+        "grid_station",
+        "category",
+        "critical",
+        "capacity_mw",
+        "transformer_age_years",
+        "loss_band",
+        "priority_weight",
+        "commissioned"
+      ]
+    },
+    "test/meter_readings.csv": {
+      "rows": 100303,
+      "columns": [
+        "window_id",
+        "feeder_id",
+        "ts",
+        "load",
+        "voltage_kv"
+      ]
+    },
+    "test/task_b_rows.csv": {
+      "rows": 14400,
+      "columns": [
+        "row_id",
+        "window_id",
+        "feeder_id",
+        "date",
+        "hour"
+      ]
+    },
+    "test/shedding_log.csv": {
+      "rows": 6635,
+      "columns": [
+        "window_id",
+        "feeder_id",
+        "date",
+        "start_time",
+        "end_time",
+        "type"
+      ]
+    },
+    "test/sample_submission_b.csv": {
+      "rows": 14400,
+      "columns": [
+        "row_id",
+        "demand_mw"
+      ]
+    },
+    "test/trip_log.csv": {
+      "rows": 1174,
+      "columns": [
+        "window_id",
+        "feeder_id",
+        "trip_time",
+        "restored_time",
+        "cause"
+      ]
+    },
+    "test/station_supply.csv": {
+      "rows": 1800,
+      "columns": [
+        "window_id",
+        "grid_station",
+        "date",
+        "hour",
+        "available_mw"
+      ]
+    },
+    "test/sample_submission_c.csv": {
+      "rows": 14400,
+      "columns": [
+        "row_id",
+        "shed"
+      ]
+    },
+    "test/sample_submission_a.csv": {
+      "rows": 2400,
+      "columns": [
+        "row_id",
+        "trip_prob",
+        "trip_flag"
+      ]
+    },
+    "test/weather.csv": {
+      "rows": 2880,
+      "columns": [
+        "window_id",
+        "ts_local",
+        "temp_c",
+        "humidity",
+        "wind_kmh",
+        "rain_mm",
+        "cloud_pct",
+        "source"
+      ]
+    },
+    "test/task_a_rows.csv": {
+      "rows": 2400,
+      "columns": [
+        "row_id",
+        "window_id",
+        "feeder_id",
+        "date",
+        "block",
+        "complaints_24h"
+      ]
+    },
+    "train/meter_readings.csv": {
+      "rows": 456963,
+      "columns": [
+        "feeder_id",
+        "ts",
+        "load",
+        "voltage_kv"
+      ]
+    },
+    "train/shedding_log.csv": {
+      "rows": 24312,
+      "columns": [
+        "feeder_id",
+        "date",
+        "start_time",
+        "end_time",
+        "type"
+      ]
+    },
+    "train/trip_log.csv": {
+      "rows": 4298,
+      "columns": [
+        "feeder_id",
+        "trip_time",
+        "restored_time",
+        "cause"
+      ]
+    },
+    "train/task_a_labels.csv": {
+      "rows": 76572,
+      "columns": [
+        "feeder_id",
+        "date",
+        "block",
+        "complaints_24h",
+        "trip"
+      ]
+    },
+    "train/weather.csv": {
+      "rows": 11688,
+      "columns": [
+        "ts_local",
+        "temp_c",
+        "humidity",
+        "wind_kmh",
+        "rain_mm",
+        "cloud_pct",
+        "source"
+      ]
+    }
+  },
+  "test_complaints_mean": 2.841666666666667,
+  "test_windows": {
+    "0": {
+      "raw_rows": 6688,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1025,
+      "invalid_intervals": 0,
+      "outage_hours": 1234,
+      "pickup_mask_hours": 1214,
+      "clean_targets": 4634,
+      "zero_unlogged": 88
+    },
+    "1": {
+      "raw_rows": 6691,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1022,
+      "invalid_intervals": 0,
+      "outage_hours": 1096,
+      "pickup_mask_hours": 1195,
+      "clean_targets": 4753,
+      "zero_unlogged": 75
+    },
+    "2": {
+      "raw_rows": 6679,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1034,
+      "invalid_intervals": 0,
+      "outage_hours": 1306,
+      "pickup_mask_hours": 1262,
+      "clean_targets": 4528,
+      "zero_unlogged": 92
+    },
+    "3": {
+      "raw_rows": 6677,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1036,
+      "invalid_intervals": 0,
+      "outage_hours": 1144,
+      "pickup_mask_hours": 1287,
+      "clean_targets": 4629,
+      "zero_unlogged": 78
+    },
+    "4": {
+      "raw_rows": 6679,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1034,
+      "invalid_intervals": 0,
+      "outage_hours": 939,
+      "pickup_mask_hours": 1081,
+      "clean_targets": 4884,
+      "zero_unlogged": 90
+    },
+    "5": {
+      "raw_rows": 6696,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1017,
+      "invalid_intervals": 0,
+      "outage_hours": 936,
+      "pickup_mask_hours": 1070,
+      "clean_targets": 4890,
+      "zero_unlogged": 82
+    },
+    "6": {
+      "raw_rows": 6683,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1030,
+      "invalid_intervals": 0,
+      "outage_hours": 957,
+      "pickup_mask_hours": 1094,
+      "clean_targets": 4850,
+      "zero_unlogged": 80
+    },
+    "7": {
+      "raw_rows": 6696,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1017,
+      "invalid_intervals": 0,
+      "outage_hours": 859,
+      "pickup_mask_hours": 1014,
+      "clean_targets": 4993,
+      "zero_unlogged": 102
+    },
+    "8": {
+      "raw_rows": 6689,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1024,
+      "invalid_intervals": 0,
+      "outage_hours": 854,
+      "pickup_mask_hours": 1027,
+      "clean_targets": 5003,
+      "zero_unlogged": 81
+    },
+    "9": {
+      "raw_rows": 6686,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1027,
+      "invalid_intervals": 0,
+      "outage_hours": 931,
+      "pickup_mask_hours": 1080,
+      "clean_targets": 4868,
+      "zero_unlogged": 79
+    },
+    "10": {
+      "raw_rows": 6694,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1019,
+      "invalid_intervals": 0,
+      "outage_hours": 877,
+      "pickup_mask_hours": 1020,
+      "clean_targets": 4989,
+      "zero_unlogged": 72
+    },
+    "11": {
+      "raw_rows": 6678,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1035,
+      "invalid_intervals": 0,
+      "outage_hours": 733,
+      "pickup_mask_hours": 888,
+      "clean_targets": 5176,
+      "zero_unlogged": 73
+    },
+    "12": {
+      "raw_rows": 6694,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1019,
+      "invalid_intervals": 0,
+      "outage_hours": 617,
+      "pickup_mask_hours": 730,
+      "clean_targets": 5470,
+      "zero_unlogged": 39
+    },
+    "13": {
+      "raw_rows": 6692,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1021,
+      "invalid_intervals": 0,
+      "outage_hours": 599,
+      "pickup_mask_hours": 703,
+      "clean_targets": 5511,
+      "zero_unlogged": 34
+    },
+    "14": {
+      "raw_rows": 6681,
+      "duplicate_keys": 33,
+      "kw_rows": 0,
+      "negative_loads": 0,
+      "kw_by_feeder": {},
+      "missing_active_readings": 1032,
+      "invalid_intervals": 0,
+      "outage_hours": 550,
+      "pickup_mask_hours": 664,
+      "clean_targets": 5530,
+      "zero_unlogged": 87
+    }
+  }
+}

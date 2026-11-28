@@ -1,0 +1,6 @@
+.venv/
+mlruns/
+mlartifacts/
+history/
+__pycache__/
+*.log

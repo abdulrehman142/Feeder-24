@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.DS_Store
+*.log
+mlflow.db*
+mlruns/
+mlartifacts/
+history/
+cache/
+FEEDER24_solution.zip
+FEEDER24_submissions.zip
+.dvc/cache/
+.dvc/site-cache/
+.dvc/tmp/
+.dvc/config.local
+/data
+/submissions

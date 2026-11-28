@@ -1,0 +1,307 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: .venv/bin/python experiments.py prepare
+    deps:
+    - path: advanced_features.py
+      hash: md5
+      md5: 2ef144102051755bcf66873ace4a0ae3
+      size: 4659
+    - path: data
+      hash: md5
+      md5: 37f810f8284116f7ef4d25dd8948fdf4.dir
+      size: 24617051
+      nfiles: 17
+    - path: experiments.py
+      hash: md5
+      md5: fd012948769a60f41f7b5f2e9e89952b
+      size: 10923
+    - path: pipeline.py
+      hash: md5
+      md5: b5c63d8420cc5086adf20af1ac2809ae
+      size: 14866
+    outs:
+    - path: cache/feature_metadata.json
+      hash: md5
+      md5: 8bbb0f2f0a4063e567f7a41bd7f48095
+      size: 4247
+    - path: cache/features.parquet
+      hash: md5
+      md5: ed0624a149eaed1671a0b45d405c0853
+      size: 29912938
+  compare:
+    cmd: .venv/bin/python experiments.py compare
+    deps:
+    - path: advanced_features.py
+      hash: md5
+      md5: 2ef144102051755bcf66873ace4a0ae3
+      size: 4659
+    - path: cache/feature_metadata.json
+      hash: md5
+      md5: 8bbb0f2f0a4063e567f7a41bd7f48095
+      size: 4247
+    - path: cache/features.parquet
+      hash: md5
+      md5: ed0624a149eaed1671a0b45d405c0853
+      size: 29912938
+    - path: data/train/task_a_labels.csv
+      hash: md5
+      md5: 5d2a451888fe3e02c097259509a8a2f7
+      size: 1609843
+    - path: experiment_models.py
+      hash: md5
+      md5: 529b2c4f1a7f5c85ce801edaeb288969
+      size: 2644
+    - path: experiments.py
+      hash: md5
+      md5: fd012948769a60f41f7b5f2e9e89952b
+      size: 10923
+    - path: pipeline.py
+      hash: md5
+      md5: b5c63d8420cc5086adf20af1ac2809ae
+      size: 14866
+    params:
+      params.yaml:
+        a_candidates:
+        - name: cat_original
+          backend: cat
+          rich: false
+          iterations: 500
+          depth: 6
+        - name: cat_rich
+          backend: cat
+          rich: true
+          iterations: 650
+          depth: 6
+        - name: cat_weighted
+          backend: cat
+          rich: true
+          iterations: 650
+          depth: 6
+          weight: sqrt
+        - name: lgb_rich
+          backend: lgb
+          rich: true
+          iterations: 700
+          leaves: 23
+        audit_end: '2026-07-01'
+        audit_start: '2026-06-01'
+        b_candidates:
+        - name: cat_original
+          backend: cat
+          rich: false
+          iterations: 500
+          depth: 6
+        - name: cat_rich
+          backend: cat
+          rich: true
+          iterations: 700
+          depth: 7
+        - name: lgb_direct
+          backend: lgb
+          rich: true
+          iterations: 900
+          leaves: 31
+        - name: lgb_residual
+          backend: lgb
+          rich: true
+          iterations: 900
+          leaves: 31
+          residual: true
+        blend_weights:
+        - 0.25
+        - 0.5
+        - 0.75
+        folds:
+        - name: september
+          start: '2025-09-01'
+          end: '2025-10-01'
+        - name: january
+          start: '2026-01-01'
+          end: '2026-02-01'
+        - name: march
+          start: '2026-03-01'
+          end: '2026-04-01'
+        - name: may
+          start: '2026-05-01'
+          end: '2026-06-01'
+        seed: 20261128
+    outs:
+    - path: artifacts/optimized/audit_a.parquet
+      hash: md5
+      md5: e4c52aeef60f3dfd368a796973cc9355
+      size: 97883
+    - path: artifacts/optimized/audit_b.parquet
+      hash: md5
+      md5: b2d0473d3511fa697ef293423d427a03
+      size: 476168
+    - path: artifacts/optimized/fold_metrics.csv
+      hash: md5
+      md5: 03014bc142c3b33c158894c482bbadf3
+      size: 3940
+    - path: artifacts/optimized/leaderboard_a.csv
+      hash: md5
+      md5: 0f3f8e2ecea6c8dbf91f89e05b67952b
+      size: 1500
+    - path: artifacts/optimized/leaderboard_b.csv
+      hash: md5
+      md5: a89420b93aeecaf80e3384ddec72cefe
+      size: 1437
+    - path: artifacts/optimized/may_full_forecasts.parquet
+      hash: md5
+      md5: 0d8d9d6f3e08865c0bf25a63140810a5
+      size: 370775
+    - path: artifacts/optimized/metrics.json
+      hash: md5
+      md5: 695505d3fe1471000e24ec8a95d9241a
+      size: 1758
+    - path: artifacts/optimized/models.pkl
+      hash: md5
+      md5: cabd5ed70b2be478f699f047bc8d7d9d
+      size: 6806454
+    - path: artifacts/optimized/oof
+      hash: md5
+      md5: 641708165893756e86d055ffeb9e3922.dir
+      size: 5514600
+      nfiles: 8
+    - path: artifacts/optimized/selected_b_oof.parquet
+      hash: md5
+      md5: 51c934bba854079f3afb669fde7ed748
+      size: 1178714
+    - path: artifacts/optimized/selection.json
+      hash: md5
+      md5: 9eb54197ab0f83f9602a775573db1126
+      size: 1089
+    - path: metrics_dvc.json
+      hash: md5
+      md5: 1f239b83d71803b9c4f8f5988c8513b5
+      size: 313
+  margin:
+    cmd: .venv/bin/python tune_margin.py
+    deps:
+    - path: artifacts/optimized/may_full_forecasts.parquet
+      hash: md5
+      md5: 0d8d9d6f3e08865c0bf25a63140810a5
+      size: 370775
+    - path: artifacts/optimized/selected_b_oof.parquet
+      hash: md5
+      md5: 51c934bba854079f3afb669fde7ed748
+      size: 1178714
+    - path: data/feeders.csv
+      hash: md5
+      md5: 8e1bb46e0c94871740c412869aae0a17
+      size: 1932
+    - path: experiments.py
+      hash: md5
+      md5: fd012948769a60f41f7b5f2e9e89952b
+      size: 10923
+    - path: optimizer.py
+      hash: md5
+      md5: aaf336b0c5b8d59a5f6d738f3aab1eaa
+      size: 5735
+    - path: tune_margin.py
+      hash: md5
+      md5: 798075ab25cb0e82eedfcb2ec6d5c90f
+      size: 4339
+    params:
+      params.yaml:
+        margin_grid:
+        - 0
+        - 0.03
+        - 0.05
+        - 0.08
+        - 0.1
+        - 0.15
+        margin_method: paired-complete-station-hours
+        margin_scenarios:
+        - 0.7
+        - 0.85
+        - 1.0
+        seed: 20261128
+    outs:
+    - path: artifacts/margin/comparison.csv
+      hash: md5
+      md5: 893a750af9d3a7ce883273760766e3d7
+      size: 407
+    - path: artifacts/margin/scenario_costs.csv
+      hash: md5
+      md5: bc8664c5ffe70258ccca558e906d1750
+      size: 164720
+    - path: artifacts/margin/selection.json
+      hash: md5
+      md5: 6a82c79dc72e61ed2d22692301d9fb96
+      size: 491
+  predict:
+    cmd: .venv/bin/python mvp.py --data data --folder data/test --models 
+      artifacts/optimized/models.pkl --output submissions
+    deps:
+    - path: advanced_features.py
+      hash: md5
+      md5: 2ef144102051755bcf66873ace4a0ae3
+      size: 4659
+    - path: artifacts/margin/selection.json
+      hash: md5
+      md5: 6a82c79dc72e61ed2d22692301d9fb96
+      size: 491
+    - path: artifacts/optimized/models.pkl
+      hash: md5
+      md5: cabd5ed70b2be478f699f047bc8d7d9d
+      size: 6806454
+    - path: data
+      hash: md5
+      md5: 37f810f8284116f7ef4d25dd8948fdf4.dir
+      size: 24617051
+      nfiles: 17
+    - path: experiment_models.py
+      hash: md5
+      md5: 529b2c4f1a7f5c85ce801edaeb288969
+      size: 2644
+    - path: mvp.py
+      hash: md5
+      md5: 9c3b45720f35f251f90a134f259b16c7
+      size: 5831
+    - path: optimizer.py
+      hash: md5
+      md5: aaf336b0c5b8d59a5f6d738f3aab1eaa
+      size: 5735
+    - path: pipeline.py
+      hash: md5
+      md5: b5c63d8420cc5086adf20af1ac2809ae
+      size: 14866
+    outs:
+    - path: submissions
+      hash: md5
+      md5: 88f00ee5ccc6dd4172145c32c8e2f2e6.dir
+      size: 6142719
+      nfiles: 6
+  check:
+    cmd: .venv/bin/python check_outputs.py --report 
+      artifacts/submission_checks.json && .venv/bin/python test_rules.py
+    deps:
+    - path: check_outputs.py
+      hash: md5
+      md5: 17f9bc704f4b013e24d6606c0f66e296
+      size: 1533
+    - path: data
+      hash: md5
+      md5: 37f810f8284116f7ef4d25dd8948fdf4.dir
+      size: 24617051
+      nfiles: 17
+    - path: optimizer.py
+      hash: md5
+      md5: aaf336b0c5b8d59a5f6d738f3aab1eaa
+      size: 5735
+    - path: submissions
+      hash: md5
+      md5: 88f00ee5ccc6dd4172145c32c8e2f2e6.dir
+      size: 6142719
+      nfiles: 6
+    - path: test_rules.py
+      hash: md5
+      md5: 89fbc4915f3c0bfe2f228bff5b1a5638
+      size: 1912
+    outs:
+    - path: artifacts/submission_checks.json
+      hash: md5
+      md5: a15f751d7670f8560ad615ab8e6d81c0
+      size: 209

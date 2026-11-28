@@ -22,9 +22,9 @@ Open the Model Lab, then **Open final comparison**. The filtered MLflow experime
 
 Selected final pipelines:
 
-- **Task A:** 75% CatBoost original-feature model + 25% richer-feature LightGBM.
-- **Task B:** 37.5% richer CatBoost + 37.5% residual LightGBM + 25% XGBoost.
-- **Task C:** 24-hour compact MILP with restoration pickup, critical protection and soft outage penalties; 3% reserve selected in development-derived diagnostic scenarios.
+- **Task A:** 75% of the original boosted ensemble plus 25% CatBoost with historical six-hour block conditions.
+- **Task B:** CatBoost, residual LightGBM and XGBoost blended per feeder with a weather-matched ridge forecast.
+- **Task C:** 24-hour compact MILP followed by nominal/reserve replay refinement, with restoration pickup, critical protection and soft outage penalties; 3% reserve selected in development-derived diagnostic scenarios.
 
 Linear/logistic baselines, XGBoost, LightGBM and CatBoost were compared. Random Forest and TabPFN were deferred after scope was narrowed. No unexecuted model is assigned a score.
 
@@ -36,12 +36,12 @@ The supplied 15 test windows are **unlabeled**. All 2,400 trip rows and 14,400 d
 
 The current good set is frozen in:
 
-- Desktop: `submission_a.csv`, `submission_b.csv`, `submission_c.csv`.
+- Loose Desktop exports can lag a promotion. Check `reports/final_audit.json` before using them.
 - Project working results: `outputs/reference/`.
 - Frozen release: `releases/final_submission/`.
 - ZIP: `releases/FEEDER24_submissions.zip`.
 
-All copies have identical recorded hashes. `releases/final_submission/manifest.json` links the files to the pinned model artifact stored alongside it. Later research reruns do not replace the active release. `python scripts/freeze_exports.py --desktop` validates/synchronizes that set; it refuses to silently replace frozen files with different predictions. No public leaderboard feedback was used for tuning. Submitting a new model requires an explicit reviewed promotion, not automatic replacement during experiments.
+The project copies have identical recorded hashes. `releases/final_submission/manifest.json` links the files to the pinned model artifact stored alongside it. Later research reruns do not replace the active release. `python scripts/freeze_exports.py --desktop` validates/synchronizes that set; it refuses to silently replace frozen files with different predictions. No public leaderboard feedback was used for tuning. Submitting a new model requires an explicit reviewed promotion, not automatic replacement during experiments.
 
 ## Project layout
 
@@ -98,7 +98,7 @@ scripts/dvc.command status
 scripts/dvc.command exp show
 ```
 
-The active DVC pipeline is prepare → evaluate → margin → predict → check. Fresh DVC predictions go to `outputs/latest/`; the frozen reference/Desktop release is protected from research reruns. `data.dvc` and `dvc.lock` record input/output hashes and parameters. No external DVC storage remote is required: supplied inputs are restored from `dataset/FEEDER-24_data.zip`. MLflow runs are local in `mlflow.db`; use `scripts/mlflow.command` to start its UI on port 5001. Saved final metrics can be restored into a fresh local MLflow database after cloning with `python scripts/import_tracking.py`; imported records are explicitly labeled historical, not new fits.
+The active DVC pipeline is prepare → evaluate → audited_forecasts / margin → predict → check. Fresh DVC predictions go to `outputs/latest/`; the frozen reference/Desktop release is protected from research reruns. `data.dvc` and `dvc.lock` record input/output hashes and parameters. No external DVC storage remote is required: supplied inputs are restored from `dataset/FEEDER-24_data.zip`. MLflow runs are local in `mlflow.db`; use `scripts/mlflow.command` to start its UI on port 5001. Saved final metrics can be restored into a fresh local MLflow database after cloning with `python scripts/import_tracking.py`; imported records are explicitly labeled historical, not new fits.
 
 ## Robustness and tests
 

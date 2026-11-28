@@ -55,3 +55,20 @@ def a_frame(m,labels,rich=True):
     agg={c:('mean' if c in ['block_trips_7d','temperature_change','lag_spread','lag_trend'] else 'first') for c in EXTRA}
     e=d.groupby(['feeder_id','date','block'],as_index=False).agg(agg)
     return z.merge(e,on=['feeder_id','date','block'],how='left',validate='one_to_one')
+
+
+def block_features(m):
+    keyed=m.assign(block=m.hour//6)
+    keys=['feeder_id','date','block']
+    g=keyed.groupby(keys,sort=False)
+    b=g.agg(max_temp=('temp_c','max'),max_wind=('wind_kmh','max'),max_rain=('rain_mm','max'),
+            expected_peak=('utilization','max'),vmin=('voltage_kv','min'),vmean=('voltage_kv','mean'),
+            high_load=('clean_load','max'),valid=('clean_load','count')).sort_index()
+    segments=b.groupby(level=['feeder_id','block'])
+    added=['max_temp','max_wind','max_rain','expected_peak']
+    for col in ['vmin','vmean','high_load','valid']:
+        for days in [1,7]:
+            name=f'prior_{col}_{days}'
+            b[name]=segments[col].transform(lambda s:s.shift(1).rolling(days,min_periods=1).mean())
+            added.append(name)
+    return b[added].reset_index(),added

@@ -23,6 +23,19 @@ class ContractTests(unittest.TestCase):
     def test_future_meter_rejected_before_feature_allocation(self):
         tables={k:v.copy() for k,v in self.tables.items()};tables['meter_readings'].iloc[0,tables['meter_readings'].columns.get_loc('ts')]='2030-01-01 00:00:00'
         with self.assertRaisesRegex(ValueError,'seven days'):validate_window(self.b,self.a,tables,self.s,self.metadata)
+    def test_future_trip_start_rejected(self):
+        tables={k:v.copy() for k,v in self.tables.items()}
+        tables['trip_log'].loc[tables['trip_log'].index[0],'trip_time']='2026-07-08 05:00'
+        with self.assertRaisesRegex(ValueError,'Outage history'):
+            validate_window(self.b,self.a,tables,self.s,self.metadata)
+
+    def test_off_grid_weather_rejected(self):
+        tables={k:v.copy() for k,v in self.tables.items()}
+        wx=tables['weather']
+        wx.loc[wx.index[-1],'ts_local']='2026-07-08 23:30'
+        with self.assertRaisesRegex(ValueError,'forecast-weather'):
+            validate_window(self.b,self.a,tables,self.s,self.metadata)
+
     def test_negative_supply_rejected(self):
         s=self.s.copy();s.iloc[0,s.columns.get_loc('available_mw')]=-1
         with self.assertRaisesRegex(ValueError,'nonnegative'):validate_window(self.b,self.a,self.tables,s,self.metadata)

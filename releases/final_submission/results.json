@@ -2,23 +2,23 @@
   "winners": {
     "a": {
       "task": "a",
-      "name": "ensemble",
-      "family": "Boosted ensemble",
-      "run_id": "8441061eefbf47b79c443a774b130ae3",
+      "name": "block_blend",
+      "family": "Boosted ensemble with block history",
       "n": 28588,
       "days": 181,
-      "roc_auc": 0.7538420752208742,
-      "f1": 0.25772963213721506
+      "roc_auc": 0.7563011960950173,
+      "f1": 0.2603334094542133,
+      "run_id": "e388b70b78e1479f89c54d1d1a78dae9"
     },
     "b": {
       "task": "b",
-      "name": "ensemble",
-      "family": "Boosted ensemble",
-      "run_id": "19828f5006f2462ba26f62834044d071",
+      "name": "feeder_blend",
+      "family": "Feeder-specific boosted and ridge blend",
       "n": 137312,
       "days": 181,
-      "rmse_mw": 0.3563473685888694,
-      "r2": 0.9529256085455533
+      "rmse_mw": 0.3514884625599034,
+      "r2": 0.9542006040258124,
+      "run_id": "2f237a1f3c2a44f8b84bd21ad60460d9"
     }
   },
   "comparisons": [
@@ -121,6 +121,26 @@
       "days": 181,
       "rmse_mw": 0.3563473685888694,
       "r2": 0.9529256085455533
+    },
+    {
+      "task": "a",
+      "name": "block_blend",
+      "family": "Boosted ensemble with block history",
+      "n": 28588,
+      "days": 181,
+      "roc_auc": 0.7563011960950173,
+      "f1": 0.2603334094542133,
+      "run_id": "e388b70b78e1479f89c54d1d1a78dae9"
+    },
+    {
+      "task": "b",
+      "name": "feeder_blend",
+      "family": "Feeder-specific boosted and ridge blend",
+      "n": 137312,
+      "days": 181,
+      "rmse_mw": 0.3514884625599034,
+      "r2": 0.9542006040258124,
+      "run_id": "2f237a1f3c2a44f8b84bd21ad60460d9"
     }
   ],
   "final_experiment_id": "2",
@@ -128,7 +148,8 @@
   "test_labels_available": false,
   "replay_score_available": false,
   "threshold": 0.14500000000000002,
-  "model_bytes": 10256939,
-  "dispatch_run_id": "139fdc2fb9d84a7e921da0e47d66a563",
-  "dispatch_formulation": "compact_milp"
+  "model_bytes": 10897196,
+  "dispatch_formulation": "compact_milp_with_replay_refinement",
+  "historical_dispatch_run_id": "139fdc2fb9d84a7e921da0e47d66a563",
+  "oof_directory": "artifacts/audited_models/oof"
 }

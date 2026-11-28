@@ -1,40 +1,39 @@
 {
   "status": "frozen_current_best_offline_selection",
-  "model_sha256": "9cb862b40813e469444305381eba547b2d5e10a79f44f824be2da90e6b613740",
+  "model_sha256": "0947ba2580f742a7f965e5e299c7e0a89b4d3427862861aacbc332577359354e",
   "models": {
     "a": {
       "task": "a",
-      "name": "ensemble",
-      "family": "Boosted ensemble",
-      "run_id": "8441061eefbf47b79c443a774b130ae3",
+      "name": "block_blend",
+      "family": "Boosted ensemble with block history",
       "n": 28588,
       "days": 181,
-      "roc_auc": 0.7538420752208742,
-      "f1": 0.25772963213721506
+      "roc_auc": 0.7563011960950173,
+      "f1": 0.2603334094542133,
+      "run_id": "e388b70b78e1479f89c54d1d1a78dae9"
     },
     "b": {
       "task": "b",
-      "name": "ensemble",
-      "family": "Boosted ensemble",
-      "run_id": "19828f5006f2462ba26f62834044d071",
+      "name": "feeder_blend",
+      "family": "Feeder-specific boosted and ridge blend",
       "n": 137312,
       "days": 181,
-      "rmse_mw": 0.3563473685888694,
-      "r2": 0.9529256085455533
+      "rmse_mw": 0.3514884625599034,
+      "r2": 0.9542006040258124,
+      "run_id": "2f237a1f3c2a44f8b84bd21ad60460d9"
     }
   },
   "margin": 0.03,
   "leaderboard_tuned": false,
   "files": {
-    "submission_a.csv": "c3f1e39745bb4076f97bb4fa969940f554b7ef37d22b2de16601d197a3fec2e5",
-    "submission_b.csv": "ac8055d9bb9bb4de34e8fef396ec38098b79aeb3db2e75036de7e35233514ea8",
-    "submission_c.csv": "a0b29e5aa98854e18475472e7d8181bae1997136ff0f3103983128179490d8e6"
+    "submission_a.csv": "9f5813eb75ee8b596033fad20df16d0d8e620bc3129a6ce507b1d0e42327d033",
+    "submission_b.csv": "10cd96ca9efaa31c6399617840527edecd1640e3a362fa2ce128b571dbe15078",
+    "submission_c.csv": "16cfe79993afd929c36e2dacef07a0fcb9d3a884f301c023db54ae9159b4d3c6"
   },
   "dispatch": {
-    "formulation": "compact_milp",
-    "source_sha256": "f0aa4734e4ed800b02936f0504099fe89c3e26de4cfe6970dd7327f27b690641",
-    "audit": "reports/dispatch_upgrade.json",
-    "run_id": "139fdc2fb9d84a7e921da0e47d66a563"
+    "formulation": "compact_milp_with_replay_refinement",
+    "source_sha256": "b3d149bd0c46f2d2604abcb05741248799592f7a5a2d52e4407aab6184cbf277",
+    "audit": "OPTIMIZATION_REPORT.md"
   },
   "previous_submission": "releases/submitted_v1"
 }

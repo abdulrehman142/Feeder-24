@@ -8,8 +8,8 @@
       "f1": 0.0,
       "rmse_mw": 0.44327306360069424,
       "r2": 0.8320053595273349,
-      "total_replay_cost": 3808.3995542620746,
-      "overload_station_hours": 21,
+      "total_replay_cost": 3714.044509946358,
+      "overload_station_hours": 24,
       "critical_shed": 0
     },
     {
@@ -18,8 +18,8 @@
       "f1": 0.22448979591836735,
       "rmse_mw": 1.2980219505848922,
       "r2": -0.4385700634169414,
-      "total_replay_cost": 6083.109358105252,
-      "overload_station_hours": 47,
+      "total_replay_cost": 6093.398410542839,
+      "overload_station_hours": 34,
       "critical_shed": 0
     },
     {
@@ -28,8 +28,8 @@
       "f1": 0.0,
       "rmse_mw": 0.46213352564846716,
       "r2": 0.8166228897776759,
-      "total_replay_cost": 3830.7848316719987,
-      "overload_station_hours": 25,
+      "total_replay_cost": 3670.77332100878,
+      "overload_station_hours": 20,
       "critical_shed": 0
     },
     {
@@ -38,8 +38,8 @@
       "f1": 0.0,
       "rmse_mw": 0.5143210927614109,
       "r2": 0.7770212287263332,
-      "total_replay_cost": 3850.520861235844,
-      "overload_station_hours": 22,
+      "total_replay_cost": 3685.513201703715,
+      "overload_station_hours": 9,
       "critical_shed": 0
     },
     {
@@ -48,8 +48,8 @@
       "f1": 0.0,
       "rmse_mw": 0.49507683554166426,
       "r2": 0.7897922914876441,
-      "total_replay_cost": 3829.698519474359,
-      "overload_station_hours": 21,
+      "total_replay_cost": 4648.066706683566,
+      "overload_station_hours": 24,
       "critical_shed": 0
     },
     {
@@ -71,7 +71,7 @@
     "synthetic_perturbation_rows": 100000,
     "finite_nonnegative_demand": true,
     "valid_probabilities": true,
-    "seconds": 2.0664961338043213
+    "seconds": 2.1330628395080566
   },
-  "seconds": 57.57879996299744
+  "seconds": 57.87346577644348
 }

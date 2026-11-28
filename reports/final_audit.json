@@ -1,0 +1,2114 @@
+{
+  "team": "T25",
+  "status": "passed",
+  "test_windows": [
+    {
+      "window": 0,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-07-08"
+    },
+    {
+      "window": 1,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-07-16"
+    },
+    {
+      "window": 2,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-07-24"
+    },
+    {
+      "window": 3,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-08-01"
+    },
+    {
+      "window": 4,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-08-09"
+    },
+    {
+      "window": 5,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-08-17"
+    },
+    {
+      "window": 6,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-08-25"
+    },
+    {
+      "window": 7,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-09-02"
+    },
+    {
+      "window": 8,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-09-10"
+    },
+    {
+      "window": 9,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-09-18"
+    },
+    {
+      "window": 10,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-09-26"
+    },
+    {
+      "window": 11,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-10-04"
+    },
+    {
+      "window": 12,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-10-12"
+    },
+    {
+      "window": 13,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-10-20"
+    },
+    {
+      "window": 14,
+      "forecast_rows": 960,
+      "trip_rows": 160,
+      "date": "2026-10-28"
+    }
+  ],
+  "oof_metrics_recomputed": {
+    "roc_auc": 0.7538420752208742,
+    "f1": 0.25772963213721506,
+    "rmse_mw": 0.3563473685888694,
+    "r2": 0.9529256085455533
+  },
+  "classification_oof_rows": 28588,
+  "demand_oof_rows": 137312,
+  "release_hashes_match": true,
+  "model_hash_matches": true,
+  "official_total_replay_cost": null,
+  "official_test_labels_available": false,
+  "metrics_scope": "chronological OOF; supplied test windows are unlabeled",
+  "dispatch_upgrade": {
+    "windows": 15,
+    "stations_per_window": 5,
+    "scope": "Forecast-based replay only; official hidden-demand cost unavailable. Development selection used synthetic supply and past residuals.",
+    "margin": 0.03,
+    "seconds": 88.96523714065552,
+    "all_window_forecast_totals": {
+      "cost": {
+        "compact": 12847.610203853583,
+        "previous": 15904.968407057133
+      },
+      "overload_hours": {
+        "compact": 34,
+        "previous": 63
+      },
+      "critical_penalty": {
+        "compact": 0,
+        "previous": 0
+      }
+    },
+    "development_scenario_cost": {
+      "compact": 655.573529544717,
+      "original": 683.5397655528989
+    },
+    "ab_unchanged": true,
+    "solver_runs": [
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.05161144877016832,
+        "seconds": 2.0055837631225586,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-07-08",
+        "forecast_replay": {
+          "cost": 173.7758101198815,
+          "unserved": 173.7758101198815,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 2085.758142208586,
+          "unserved": 2085.758142208586,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.6812812941577416,
+        "seconds": 2.0103087425231934,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-07-08",
+        "forecast_replay": {
+          "cost": 1281.9141412826825,
+          "unserved": 1281.9141412826825,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 9
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 2635.15891767113,
+          "unserved": 2635.15891767113,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.17537576246326103,
+        "seconds": 2.005995750427246,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-07-08",
+        "forecast_replay": {
+          "cost": 303.71024730886984,
+          "unserved": 303.71024730886984,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 2368.759883211092,
+          "unserved": 2368.759883211092,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 23
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.02479913986942268,
+        "seconds": 1.1525781154632568,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-07-08",
+        "forecast_replay": {
+          "cost": 154.29841192212794,
+          "unserved": 154.29841192212794,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 2247.192850309696,
+          "unserved": 2247.192850309696,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 22
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.16168475775633595,
+        "seconds": 2.0050389766693115,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-07-08",
+        "forecast_replay": {
+          "cost": 301.1709821706047,
+          "unserved": 301.1709821706047,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1798.9600076010704,
+          "unserved": 1798.9600076010704,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.10211181640625,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-07-16",
+        "forecast_replay": {
+          "cost": 44.107399889149185,
+          "unserved": 44.107399889149185,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1022.8729309500338,
+          "unserved": 1022.8729309500338,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 12
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0021539361645994885,
+        "seconds": 0.2680659294128418,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-07-16",
+        "forecast_replay": {
+          "cost": 31.11260495976949,
+          "unserved": 31.11260495976949,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 657.1839348875169,
+          "unserved": 657.1839348875169,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 6
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0014512234877838064,
+        "seconds": 0.4052553176879883,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-07-16",
+        "forecast_replay": {
+          "cost": 71.96965918320934,
+          "unserved": 71.96965918320934,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1182.358313499343,
+          "unserved": 1182.358313499343,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 12
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.28063082695007324,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-07-16",
+        "forecast_replay": {
+          "cost": 64.27981176424912,
+          "unserved": 64.27981176424912,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 894.5628498443317,
+          "unserved": 894.5628498443317,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 8
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.023548101606220288,
+        "seconds": 0.5561408996582031,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-07-16",
+        "forecast_replay": {
+          "cost": 49.37963132228625,
+          "unserved": 49.37963132228625,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 895.1870690550178,
+          "unserved": 895.1870690550178,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 12
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.009452156735110642,
+        "seconds": 0.4018120765686035,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-07-24",
+        "forecast_replay": {
+          "cost": 70.76684798764595,
+          "unserved": 70.76684798764595,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1218.8784002408506,
+          "unserved": 1218.8784002408506,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 14
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.006630393132500468,
+        "seconds": 0.6930539608001709,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-07-24",
+        "forecast_replay": {
+          "cost": 74.24500561900162,
+          "unserved": 74.24500561900162,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1842.2910251720336,
+          "unserved": 1842.2910251720336,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 17
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.12880885590698232,
+        "seconds": 2.0051770210266113,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-07-24",
+        "forecast_replay": {
+          "cost": 95.01961058625525,
+          "unserved": 95.01961058625525,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1146.0684744665218,
+          "unserved": 1146.0684744665218,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 12
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.00012898420633331373,
+        "seconds": 0.23633098602294922,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-07-24",
+        "forecast_replay": {
+          "cost": 45.2856023197949,
+          "unserved": 45.2856023197949,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 853.1054013894832,
+          "unserved": 853.1054013894832,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 10
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.08458900451660156,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-07-24",
+        "forecast_replay": {
+          "cost": 37.89639814251015,
+          "unserved": 37.89639814251015,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 457.928523774223,
+          "unserved": 457.928523774223,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 8
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.09694598044431478,
+        "seconds": 2.0082168579101562,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-08-01",
+        "forecast_replay": {
+          "cost": 237.96461982456765,
+          "unserved": 237.96461982456765,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 2142.6659552478486,
+          "unserved": 2142.6659552478486,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.24478754581635628,
+        "seconds": 2.0062618255615234,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-08-01",
+        "forecast_replay": {
+          "cost": 362.0460156180387,
+          "unserved": 362.0460156180387,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 2708.7003581710387,
+          "unserved": 2708.7003581710387,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.31230656717935884,
+        "seconds": 2.005498170852661,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-08-01",
+        "forecast_replay": {
+          "cost": 327.8526456276192,
+          "unserved": 327.8526456276192,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 1
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 2543.9432172603274,
+          "unserved": 2543.9432172603274,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.2349338227948639,
+        "seconds": 2.0059399604797363,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-08-01",
+        "forecast_replay": {
+          "cost": 246.90248912604855,
+          "unserved": 216.90248912604855,
+          "long_penalty": 0.0,
+          "daily_penalty": 30,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 2373.0495309941703,
+          "unserved": 2373.0495309941703,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 23
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.09605673603088767,
+        "seconds": 2.008697986602783,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-08-01",
+        "forecast_replay": {
+          "cost": 222.13828778682443,
+          "unserved": 222.13828778682443,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1780.648087018786,
+          "unserved": 1780.648087018786,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 23
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.02983713150024414,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-08-09",
+        "forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.03523898124694824,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-08-09",
+        "forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.028903961181640625,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-08-09",
+        "forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.02877521514892578,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-08-09",
+        "forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.02672719955444336,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-08-09",
+        "forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.15037316723991323,
+        "seconds": 2.0067319869995117,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-08-17",
+        "forecast_replay": {
+          "cost": 153.03049082424903,
+          "unserved": 153.03049082424903,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1470.9284590407506,
+          "unserved": 1470.9284590407506,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 20
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.20825740339404156,
+        "seconds": 2.0096559524536133,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-08-17",
+        "forecast_replay": {
+          "cost": 286.57453971071857,
+          "unserved": 286.57453971071857,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 2087.885570929509,
+          "unserved": 2087.885570929509,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.24583517408138722,
+        "seconds": 2.0071468353271484,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-08-17",
+        "forecast_replay": {
+          "cost": 253.9809440044653,
+          "unserved": 253.9809440044653,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1992.598363303137,
+          "unserved": 1992.598363303137,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 23
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.4059165558770307,
+        "seconds": 2.006279945373535,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-08-17",
+        "forecast_replay": {
+          "cost": 315.2620313978828,
+          "unserved": 315.2620313978828,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 2
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1979.2149121264831,
+          "unserved": 1979.2149121264831,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.03137250304380609,
+        "seconds": 2.0047669410705566,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-08-17",
+        "forecast_replay": {
+          "cost": 130.5460103276883,
+          "unserved": 130.5460103276883,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1509.5258459509132,
+          "unserved": 1509.5258459509132,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.47578366507751885,
+        "seconds": 2.008884906768799,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-08-25",
+        "forecast_replay": {
+          "cost": 539.1088736217442,
+          "unserved": 539.1088736217442,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 4
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1884.4355779151697,
+          "unserved": 1884.4355779151697,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.4085304354134225,
+        "seconds": 2.0098319053649902,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-08-25",
+        "forecast_replay": {
+          "cost": 530.829853000698,
+          "unserved": 530.829853000698,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 2
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 2358.6464159200336,
+          "unserved": 2358.6464159200336,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.2839480001414554,
+        "seconds": 2.0057389736175537,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-08-25",
+        "forecast_replay": {
+          "cost": 790.698583895791,
+          "unserved": 640.698583895791,
+          "long_penalty": 0.0,
+          "daily_penalty": 150,
+          "critical_penalty": 0,
+          "overload_hours": 2
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 2307.895415940279,
+          "unserved": 2307.895415940279,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.4957384760874887,
+        "seconds": 2.0091350078582764,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-08-25",
+        "forecast_replay": {
+          "cost": 873.0035375281753,
+          "unserved": 723.0035375281753,
+          "long_penalty": 0.0,
+          "daily_penalty": 150,
+          "critical_penalty": 0,
+          "overload_hours": 5
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 2219.098345954551,
+          "unserved": 2219.098345954551,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.27464904538961254,
+        "seconds": 2.0080230236053467,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-08-25",
+        "forecast_replay": {
+          "cost": 469.4551418357422,
+          "unserved": 409.4551418357422,
+          "long_penalty": 0.0,
+          "daily_penalty": 60,
+          "critical_penalty": 0,
+          "overload_hours": 1
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1691.1594393223372,
+          "unserved": 1691.1594393223372,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.14313125610351562,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-09-02",
+        "forecast_replay": {
+          "cost": 11.661820836357697,
+          "unserved": 11.661820836357697,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 223.40695437808543,
+          "unserved": 223.40695437808543,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 4
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.02375224547927769,
+        "seconds": 0.782357931137085,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-09-02",
+        "forecast_replay": {
+          "cost": 28.938161304569388,
+          "unserved": 28.938161304569388,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 723.0875623255499,
+          "unserved": 723.0875623255499,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 10
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.01790896957465215,
+        "seconds": 0.33925676345825195,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-09-02",
+        "forecast_replay": {
+          "cost": 23.45836191556514,
+          "unserved": 23.45836191556514,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 568.98421163415,
+          "unserved": 568.98421163415,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 9
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.27428483963012695,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-09-02",
+        "forecast_replay": {
+          "cost": 66.79830840522595,
+          "unserved": 66.79830840522595,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 793.7545276191888,
+          "unserved": 793.7545276191888,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 10
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.00971577148776367,
+        "seconds": 0.4334092140197754,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-09-02",
+        "forecast_replay": {
+          "cost": 42.13013210639638,
+          "unserved": 42.13013210639638,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 759.08543348119,
+          "unserved": 759.08543348119,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 14
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.1720080967780493,
+        "seconds": 2.006882905960083,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-09-10",
+        "forecast_replay": {
+          "cost": 384.67339226196674,
+          "unserved": 369.67339226196674,
+          "long_penalty": 0.0,
+          "daily_penalty": 15,
+          "critical_penalty": 0,
+          "overload_hours": 2
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1642.5799236156813,
+          "unserved": 1642.5799236156813,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.528079034517358,
+        "seconds": 2.006035804748535,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-09-10",
+        "forecast_replay": {
+          "cost": 536.3698086728479,
+          "unserved": 536.3698086728479,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 3
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 2087.371337302457,
+          "unserved": 2087.371337302457,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.33492516811170664,
+        "seconds": 2.0071020126342773,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-09-10",
+        "forecast_replay": {
+          "cost": 386.9945825318566,
+          "unserved": 341.9945825318566,
+          "long_penalty": 0.0,
+          "daily_penalty": 45,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 2038.628112217023,
+          "unserved": 2038.628112217023,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.23034571321343805,
+        "seconds": 2.0056498050689697,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-09-10",
+        "forecast_replay": {
+          "cost": 239.56450944106024,
+          "unserved": 239.56450944106024,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1959.0036748096647,
+          "unserved": 1959.0036748096647,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.2775803186538683,
+        "seconds": 2.0050952434539795,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-09-10",
+        "forecast_replay": {
+          "cost": 536.3637030923874,
+          "unserved": 461.3637030923873,
+          "long_penalty": 0.0,
+          "daily_penalty": 75,
+          "critical_penalty": 0,
+          "overload_hours": 3
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1522.2767747531714,
+          "unserved": 1522.2767747531714,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.08220341863948889,
+        "seconds": 2.005427122116089,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-09-18",
+        "forecast_replay": {
+          "cost": 57.66064343838445,
+          "unserved": 57.66064343838445,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 976.7538625085703,
+          "unserved": 976.7538625085703,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 18
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.0723710627206627,
+        "seconds": 2.00569224357605,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-09-18",
+        "forecast_replay": {
+          "cost": 56.43077806399383,
+          "unserved": 56.43077806399383,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1099.666793682142,
+          "unserved": 1099.666793682142,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 15
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.13701701164245605,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-09-18",
+        "forecast_replay": {
+          "cost": 27.730752347295773,
+          "unserved": 27.730752347295773,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 464.30693102856486,
+          "unserved": 464.30693102856486,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 7
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.02029203921275407,
+        "seconds": 0.41272616386413574,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-09-18",
+        "forecast_replay": {
+          "cost": 60.626707001984,
+          "unserved": 60.626707001984,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 973.5392639868714,
+          "unserved": 973.5392639868714,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 16
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.022886947465677595,
+        "seconds": 1.0335743427276611,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-09-18",
+        "forecast_replay": {
+          "cost": 67.00674164560132,
+          "unserved": 67.00674164560132,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 859.4020504854028,
+          "unserved": 859.4020504854028,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 15
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.136738935690227,
+        "seconds": 2.006605863571167,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-09-26",
+        "forecast_replay": {
+          "cost": 126.55365744400206,
+          "unserved": 126.55365744400206,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1149.2003456995287,
+          "unserved": 1149.2003456995287,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 18
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.39079104297202416,
+        "seconds": 2.006800889968872,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-09-26",
+        "forecast_replay": {
+          "cost": 306.3808632328877,
+          "unserved": 231.38086323288772,
+          "long_penalty": 15.0,
+          "daily_penalty": 60,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1834.664768196589,
+          "unserved": 1834.664768196589,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0016564928637824233,
+        "seconds": 0.3366878032684326,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-09-26",
+        "forecast_replay": {
+          "cost": 63.679435052869096,
+          "unserved": 63.679435052869096,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 848.7007413832309,
+          "unserved": 848.7007413832309,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 10
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.08040743685281906,
+        "seconds": 2.005974054336548,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-09-26",
+        "forecast_replay": {
+          "cost": 105.94073669062755,
+          "unserved": 105.94073669062755,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1179.0231056968025,
+          "unserved": 1179.0231056968025,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 14
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.024200385262073684,
+        "seconds": 1.8984651565551758,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-09-26",
+        "forecast_replay": {
+          "cost": 104.97098088485646,
+          "unserved": 104.97098088485646,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1059.5810905019553,
+          "unserved": 1059.5810905019553,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 18
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.030304908752441406,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-10-04",
+        "forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.03247714042663574,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-10-04",
+        "forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.029843807220458984,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-10-04",
+        "forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.05358576774597168,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-10-04",
+        "forecast_replay": {
+          "cost": 5.364872990475062,
+          "unserved": 5.364872990475062,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.026073217391967773,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-10-04",
+        "forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 0.0,
+          "unserved": 0.0,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.1236645635324339,
+        "seconds": 2.00534987449646,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-10-12",
+        "forecast_replay": {
+          "cost": 41.27973988836385,
+          "unserved": 41.27973988836385,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 626.6916618147844,
+          "unserved": 626.6916618147844,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 12
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.14307579020014025,
+        "seconds": 2.0074269771575928,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-10-12",
+        "forecast_replay": {
+          "cost": 107.13088755449427,
+          "unserved": 107.13088755449427,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1184.9037590076593,
+          "unserved": 1184.9037590076593,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 18
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.004371133851343843,
+        "seconds": 0.8470239639282227,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-10-12",
+        "forecast_replay": {
+          "cost": 65.9702016985005,
+          "unserved": 65.9702016985005,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 847.9596320319565,
+          "unserved": 847.9596320319565,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 13
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.024103547433372192,
+        "seconds": 1.084855079650879,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-10-12",
+        "forecast_replay": {
+          "cost": 39.96283909561752,
+          "unserved": 39.96283909561752,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 585.6946196740709,
+          "unserved": 585.6946196740709,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 12
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.08709195589859106,
+        "seconds": 2.004718065261841,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-10-12",
+        "forecast_replay": {
+          "cost": 135.19957426288482,
+          "unserved": 135.19957426288482,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1226.5892001667733,
+          "unserved": 1226.5892001667733,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.019412633829250524,
+        "seconds": 0.6554501056671143,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-10-20",
+        "forecast_replay": {
+          "cost": 43.17815148600986,
+          "unserved": 43.17815148600986,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 846.7482407938126,
+          "unserved": 846.7482407938126,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 16
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.011419671492446805,
+        "seconds": 0.5855779647827148,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-10-20",
+        "forecast_replay": {
+          "cost": 31.20992557290643,
+          "unserved": 31.20992557290643,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 687.4726306632189,
+          "unserved": 687.4726306632189,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 12
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.07177192922186562,
+        "seconds": 2.0056262016296387,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-10-20",
+        "forecast_replay": {
+          "cost": 98.85818445263213,
+          "unserved": 98.85818445263213,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1479.721503360394,
+          "unserved": 1479.721503360394,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 23
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0,
+        "seconds": 0.13566207885742188,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-10-20",
+        "forecast_replay": {
+          "cost": 34.45251722945699,
+          "unserved": 34.45251722945699,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 535.3686575426159,
+          "unserved": 535.3686575426159,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 9
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.02485805054998941,
+        "seconds": 1.0624079704284668,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-10-20",
+        "forecast_replay": {
+          "cost": 66.40741034651553,
+          "unserved": 66.40741034651553,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 879.5980589823388,
+          "unserved": 879.5980589823388,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 18
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.024774281224419718,
+        "seconds": 0.6303060054779053,
+        "fallback": false,
+        "station": "GS1",
+        "date": "2026-10-28",
+        "forecast_replay": {
+          "cost": 45.891247397396896,
+          "unserved": 45.891247397396896,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 649.0120151101419,
+          "unserved": 649.0120151101419,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 12
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.0113485749662401,
+        "seconds": 0.5046699047088623,
+        "fallback": false,
+        "station": "GS2",
+        "date": "2026-10-28",
+        "forecast_replay": {
+          "cost": 41.32075293445834,
+          "unserved": 41.32075293445834,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 804.6473783757817,
+          "unserved": 804.6473783757817,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 13
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.3367058213375389,
+        "seconds": 2.0054640769958496,
+        "fallback": false,
+        "station": "GS3",
+        "date": "2026-10-28",
+        "forecast_replay": {
+          "cost": 175.41196295398518,
+          "unserved": 175.41196295398518,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 1548.4948988981785,
+          "unserved": 1548.4948988981785,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 24
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 1,
+        "message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+        "gap": 0.12415370235824204,
+        "seconds": 2.005153179168701,
+        "fallback": false,
+        "station": "GS4",
+        "date": "2026-10-28",
+        "forecast_replay": {
+          "cost": 96.7871626679187,
+          "unserved": 96.7871626679187,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 750.04556565848,
+          "unserved": 750.04556565848,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 12
+        }
+      },
+      {
+        "formulation": "compact",
+        "status": 0,
+        "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "gap": 0.01074800756495103,
+        "seconds": 0.36263394355773926,
+        "fallback": false,
+        "station": "GS5",
+        "date": "2026-10-28",
+        "forecast_replay": {
+          "cost": 46.92446824293987,
+          "unserved": 46.92446824293987,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 0
+        },
+        "no_shedding_forecast_replay": {
+          "cost": 620.5324165601863,
+          "unserved": 620.5324165601863,
+          "long_penalty": 0.0,
+          "daily_penalty": 0,
+          "critical_penalty": 0,
+          "overload_hours": 11
+        }
+      }
+    ]
+  },
+  "unit_tests": 27,
+  "synthetic_contracts": {
+    "synthetic_perturbation_rows": 100000,
+    "finite_nonnegative_demand": true,
+    "valid_probabilities": true,
+    "seconds": 2.1330628395080566
+  },
+  "new_window_integration": {
+    "result": "passed",
+    "dataset_id": "46198ee33eb343c594e10796d2a3567b",
+    "run_id": "f4fb6cc2abf742a98196c185747097a7",
+    "windows": 1,
+    "rows": {
+      "trip": 160,
+      "demand": 960,
+      "dispatch": 960
+    },
+    "critical_shed": 0
+  },
+  "frontend": {
+    "build": "passed",
+    "desktop_1440px": "passed",
+    "mobile_390px": "passed",
+    "horizontal_page_overflow": false,
+    "dark_light_persistence": "passed",
+    "lucide_icons": 0
+  }
+}

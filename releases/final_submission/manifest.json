@@ -28,6 +28,13 @@
   "files": {
     "submission_a.csv": "c3f1e39745bb4076f97bb4fa969940f554b7ef37d22b2de16601d197a3fec2e5",
     "submission_b.csv": "ac8055d9bb9bb4de34e8fef396ec38098b79aeb3db2e75036de7e35233514ea8",
-    "submission_c.csv": "c2f465c7f8c0655ee51c8ad7639900b061076085ec56ed476574fc16b509aa7d"
-  }
+    "submission_c.csv": "a0b29e5aa98854e18475472e7d8181bae1997136ff0f3103983128179490d8e6"
+  },
+  "dispatch": {
+    "formulation": "compact_milp",
+    "source_sha256": "f0aa4734e4ed800b02936f0504099fe89c3e26de4cfe6970dd7327f27b690641",
+    "audit": "reports/dispatch_upgrade.json",
+    "run_id": "139fdc2fb9d84a7e921da0e47d66a563"
+  },
+  "previous_submission": "releases/submitted_v1"
 }

@@ -128,5 +128,7 @@
   "test_labels_available": false,
   "replay_score_available": false,
   "threshold": 0.14500000000000002,
-  "model_bytes": 10256939
+  "model_bytes": 10256939,
+  "dispatch_run_id": "139fdc2fb9d84a7e921da0e47d66a563",
+  "dispatch_formulation": "compact_milp"
 }

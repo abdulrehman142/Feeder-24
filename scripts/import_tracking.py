@@ -20,7 +20,7 @@ def main():
     mlflow.log_metrics({k:row[k] for k in ['roc_auc','f1','rmse_mw','r2'] if k in row})
   with mlflow.start_run(run_name='FINAL · Task C · Pickup-aware dispatch optimizer'):
    mlflow.set_tags({'release':'final-2026-11-28','phase':'final_comparison','historical_import':'true','selected_final_model':'true','official_score_available':'false'})
-   mlflow.log_params({'task':'C','official_metric':'Total Replay Cost','measurement_status':'unavailable: no supplied latent demand labels/official replay scorer','optimizer':'pickup-aware finite-state MILP','reserve_percent':3})
+   mlflow.log_params({'task':'C','official_metric':'Total Replay Cost','measurement_status':'unavailable: no supplied latent demand labels/official replay scorer','optimizer':result.get('dispatch_formulation','pickup-aware finite-state MILP'),'reserve_percent':3})
  (ROOT/'runtime').mkdir(exist_ok=True)
  (ROOT/'runtime/mlflow_view.json').write_text(json.dumps({'experiment_id':experiment.experiment_id}))
  print('Recorded final comparison ready in MLflow. Imported records retain provenance labels.')

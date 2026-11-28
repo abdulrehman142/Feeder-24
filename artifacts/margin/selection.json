@@ -1,16 +1,16 @@
 {
   "margin": 0.03,
   "baseline_margin": 0.08,
-  "mean_cost": 1264.8026359972694,
-  "baseline_mean_cost": 1315.1692326103253,
-  "paired_delta_vs_8pct": -50.36659661305569,
+  "mean_cost": 1020.7516566005434,
+  "baseline_mean_cost": 1065.1726809909808,
+  "paired_delta_vs_8pct": -44.42102439043751,
   "cluster_bootstrap_delta_95pct": [
-    -180.5541079916919,
-    80.12341213416113
+    -123.2419984640503,
+    23.886074998654568
   ],
   "complete_calibration_station_hours": 4764,
   "scenarios": 360,
-  "seconds": 61.493985652923584,
+  "seconds": 59.66805982589722,
   "model_source": "artifacts/final_evaluation",
   "scope": "Synthetic supply and bootstrap development residuals; not actual Task C validation cost. June and test supply excluded."
 }

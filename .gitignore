@@ -33,3 +33,5 @@ frontend/.npm-cache/
 
 /logs/
 /releases/*.zip
+
+/releases/CONTENTS.sha256

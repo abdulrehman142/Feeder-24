@@ -21,7 +21,7 @@ def main():
    target.parent.mkdir(parents=True,exist_ok=True)
    if not target.exists() or digest(target)!=value:shutil.copy2(source/name,target)
    assert digest(target)==value
- manifest.write_text(json.dumps({'status':'frozen_current_best_offline_selection','model_sha256':digest(model),'models':info.get('selection',json.loads((ROOT/'artifacts/final_evaluation/results.json').read_text())['winners']),'margin':info['margin'],'leaderboard_tuned':False,'files':files},indent=2))
+ manifest.write_text(json.dumps({'status':'frozen_current_best_offline_selection','model_sha256':digest(model),'models':info.get('selection',json.loads((ROOT/'artifacts/final_evaluation/results.json').read_text())['winners']),'margin':info['margin'],'leaderboard_tuned':False,'files':files,**({'dispatch':info['dispatch'],'previous_submission':'releases/submitted_v1'} if 'dispatch' in info else {})},indent=2))
  with zipfile.ZipFile(ROOT/'releases/FEEDER24_submissions.zip','w',zipfile.ZIP_DEFLATED) as z:
   for name in files:z.write(dest/name,name)
  print('Final copies verified and synchronized. Frozen bytes are unchanged.')

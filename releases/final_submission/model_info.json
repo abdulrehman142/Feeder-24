@@ -22,5 +22,11 @@
       "rmse_mw": 0.3563473685888694,
       "r2": 0.9529256085455533
     }
+  },
+  "dispatch": {
+    "formulation": "compact_milp",
+    "source_sha256": "f0aa4734e4ed800b02936f0504099fe89c3e26de4cfe6970dd7327f27b690641",
+    "audit": "reports/dispatch_upgrade.json",
+    "run_id": "139fdc2fb9d84a7e921da0e47d66a563"
   }
 }

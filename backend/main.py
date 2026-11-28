@@ -86,7 +86,9 @@ def load_run(out_string,folder_string,version):
 def frames(id):
     out,folder=run_folder(id)
     if not (out/'submission_b.csv').exists():raise HTTPException(409,'Run a forecast first')
-    return load_run(str(out),str(folder),(out/'submission_b.csv').stat().st_mtime_ns)
+    paths=[out/f'submission_{task}.csv' for task in ['a','b','c']]+[folder/name for name in ['task_a_rows.csv','task_b_rows.csv','station_supply.csv']]+[ROOT/'data/feeders.csv']
+    version=tuple((str(p),p.stat().st_mtime_ns,p.stat().st_size) for p in paths)
+    return load_run(str(out),str(folder),version)
 
 def safe_json(value):
     return json.loads(json.dumps(value,default=lambda x:x.item() if isinstance(x,np.generic) else str(x),allow_nan=False))

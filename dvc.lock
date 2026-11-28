@@ -194,8 +194,8 @@ stages:
       size: 1932
     - path: src/feeder24/optimizer.py
       hash: md5
-      md5: aaf336b0c5b8d59a5f6d738f3aab1eaa
-      size: 5735
+      md5: dac67cf3866c9ae3840b1cc9b99d9fba
+      size: 9420
     - path: src/feeder24/tune_margin.py
       hash: md5
       md5: 8485c000a4f0b223ddef9c254c827d4c
@@ -218,15 +218,15 @@ stages:
     outs:
     - path: artifacts/margin/comparison.csv
       hash: md5
-      md5: a8d63e297a5834e9cfe10533de9edf08
-      size: 412
+      md5: 737c0d35fadc3172f51ba7e8802e2a3a
+      size: 404
     - path: artifacts/margin/scenario_costs.csv
       hash: md5
-      md5: 6666e7aec47fd0cf410101ebc5337bdb
-      size: 164785
+      md5: 0f63fa9970bb1e3c3369502ae2b99abb
+      size: 163209
     - path: artifacts/margin/selection.json
       hash: md5
-      md5: 74751856a7d3925e3d67d6f8ad52d66e
+      md5: 1625740bc606eaa3ab3a54efbb0af43a
       size: 541
   predict:
     cmd: .venv/bin/python -m feeder24.pipeline predict --data data --folder 
@@ -239,7 +239,7 @@ stages:
       size: 10256939
     - path: artifacts/margin/selection.json
       hash: md5
-      md5: 74751856a7d3925e3d67d6f8ad52d66e
+      md5: 1625740bc606eaa3ab3a54efbb0af43a
       size: 541
     - path: data
       hash: md5
@@ -256,8 +256,8 @@ stages:
       size: 5231
     - path: src/feeder24/optimizer.py
       hash: md5
-      md5: aaf336b0c5b8d59a5f6d738f3aab1eaa
-      size: 5735
+      md5: dac67cf3866c9ae3840b1cc9b99d9fba
+      size: 9420
     - path: src/feeder24/pipeline.py
       hash: md5
       md5: 1f3361c3d43d6200220d56718fa51c67
@@ -269,8 +269,8 @@ stages:
     outs:
     - path: outputs/latest
       hash: md5
-      md5: c06e7524025d40ff83eb23233669c9dd.dir
-      size: 571698
+      md5: b0c12ee4a966556d3f46997cdf2df57d.dir
+      size: 574141
       nfiles: 5
   check:
     cmd: .venv/bin/python scripts/check_outputs.py --output outputs/latest 
@@ -284,8 +284,8 @@ stages:
       nfiles: 17
     - path: outputs/latest
       hash: md5
-      md5: c06e7524025d40ff83eb23233669c9dd.dir
-      size: 571698
+      md5: b0c12ee4a966556d3f46997cdf2df57d.dir
+      size: 574141
       nfiles: 5
     - path: scripts/check_outputs.py
       hash: md5
@@ -293,8 +293,8 @@ stages:
       size: 1539
     - path: src/feeder24/optimizer.py
       hash: md5
-      md5: aaf336b0c5b8d59a5f6d738f3aab1eaa
-      size: 5735
+      md5: dac67cf3866c9ae3840b1cc9b99d9fba
+      size: 9420
     - path: tests/test_rules.py
       hash: md5
       md5: 1c699e1d5efef4b58f979193847d8605
@@ -302,7 +302,7 @@ stages:
     outs:
     - path: reports/output_checks.json
       hash: md5
-      md5: be734bea1014db3e3ddbbf6d08da30d7
+      md5: 322060359b11808f5120e53bf862da02
       size: 209
   evaluate:
     cmd: .venv/bin/python -m feeder24.final_evaluation

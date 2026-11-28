@@ -4,7 +4,7 @@ A React + TypeScript control room backed by FastAPI, trained demand/trip models,
 
 ## Open the app
 
-Double-click **Start.command**, then open **http://127.0.0.1:8000**. The backend serves the built React application and API together. The old static dashboard and port-8765 server have been removed.
+Double-click **Start.command**, then open **http://127.0.0.1:8000**. The backend serves the built React application and API together.
 
 The opening view uses the supplied 300-frame sequence, tied to scroll progress. Browser-ready WebP derivatives load progressively with bounded decoded-frame and pending-request caches. Reduced-motion preferences receive a static frame. Original PNGs remain in `frontend/frames/` locally and are excluded from Git.
 
@@ -24,7 +24,7 @@ Selected final pipelines:
 
 - **Task A:** 75% CatBoost original-feature model + 25% richer-feature LightGBM.
 - **Task B:** 37.5% richer CatBoost + 37.5% residual LightGBM + 25% XGBoost.
-- **Task C:** 24-hour finite-state MILP with restoration pickup, critical protection and soft outage penalties; 3% reserve selected in development-derived diagnostic scenarios.
+- **Task C:** 24-hour compact MILP with restoration pickup, critical protection and soft outage penalties; 3% reserve selected in development-derived diagnostic scenarios.
 
 Linear/logistic baselines, XGBoost, LightGBM and CatBoost were compared. Random Forest and TabPFN were deferred after scope was narrowed. No unexecuted model is assigned a score.
 
@@ -114,3 +114,9 @@ Synthetic QA uses six raw-data scenarios: clean data, missing readings, mixed ti
 Timestamp parsing supports naive UTC/Z meters and naive/offset PKT local logs, mixed ISO/day-first dates and clock values with/without seconds. Window bounds are checked before dense feature allocation. Forecast input tables are read/grouped once instead of repeatedly rereading the entire dataset per window. Point-in-time mutation and seven-day-history equivalence checks pass. Historical complaints remain excluded.
 
 Known limits: observed training weather is a proxy for forecast weather; clean demand targets are non-randomly observed; synthetic scenarios do not establish generalization; optimizer incumbents can vary under their time limits. Daily/run penalties are interpreted as deliberate shedding, pending an official scorer's clarification. No finite test suite can guarantee absence of overfitting, underfitting or all unknown evaluator failures.
+
+## Team T25 — final audit
+
+The React app uses a horizontal Home/Forecast/Trip risk/Dispatch/Models/Data navigation, the supplied frame sequence, and a saved dark/light theme. Model comparisons remain in MLflow.
+
+The replay optimizer uses a compact MILP verified against exhaustive schedules. Run `.venv/bin/python scripts/audit_dispatch.py` for the development-only comparison, and `.venv/bin/python scripts/upgrade_dispatch.py` to generate a candidate from the saved model forecasts. Promotion is explicit with `--promote --desktop`, preserves A/B, archives the previous release, and requires both development and all-window forecast checks. Diagnostic cost is not the official Total Replay Cost. The competition evaluates 15 windows: 5 public and 10 private.

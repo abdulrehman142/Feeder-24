@@ -33,4 +33,18 @@ class APITests(unittest.TestCase):
         self.assertEqual(self.client.get('/api/runs/'+saved.json()['id']+'/export/c').status_code,200)
     def test_bad_plan_id_rejected(self):self.assertEqual(self.client.post('/api/plans/not-a-plan/apply').status_code,404)
     def test_plan_margin_range_is_validated(self):self.assertEqual(self.client.post('/api/plans',json={'station':'GS1','date':'2026-07-08','margin':3}).status_code,422)
+    def test_dispatch_only_update_refreshes_dashboard(self):
+        import shutil
+        import pandas as pd
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory(dir=server.RUNTIME) as temp:
+            out=Path(temp)
+            for task in ['a','b','c']:shutil.copy2(server.ROOT/'outputs/reference'/f'submission_{task}.csv',out/f'submission_{task}.csv')
+            with patch.object(server,'run_folder',return_value=(out,server.ROOT/'data/test')):
+                first=self.client.get('/api/overview',params={'station':'GS1','date':'2026-07-08'}).json()
+                self.assertGreater(first['summary']['shed_hours'],0)
+                c=pd.read_csv(out/'submission_c.csv');c['shed']=0;c.to_csv(out/'submission_c.csv',index=False)
+                second=self.client.get('/api/overview',params={'station':'GS1','date':'2026-07-08'}).json()
+                self.assertEqual(second['summary']['shed_hours'],0)
+
 if __name__=='__main__':unittest.main()

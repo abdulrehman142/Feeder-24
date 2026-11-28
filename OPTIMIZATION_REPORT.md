@@ -1,6 +1,6 @@
 # FEEDER-24 optimization audit
 
-## Team 25 follow-up and current release
+## Current release
 
 The screenshots show 44.57 → 44.64/55 over two public submissions. Task A stayed at 11.95/15, B stayed at 13.18/15 and C rose from 19.44 to 19.51/25. There is no official score for the updated files below. All model selection used historical validation.
 
@@ -21,9 +21,9 @@ Historical six-hour block features improved pooled trip ranking and reduced prob
 
 A new hourly subset search lowered cost on development and June-residual simulations. Its guarded version raised cost from 1,166.10 to 1,232.26 over 198 complete historical station-hours. It remains an offline experiment. With the established dispatch algorithm and time-varying synthetic supply, replacing the demand forecasts instead lowered observed-hour cost from 1,233.91 to 1,151.88. The comparator costs differ between runs because the solver is time-limited. Under the prior forecast the prior and final test-window plans cost 12,459.08 and 12,256.77. Under the new forecast the same plans cost 13,014.65 and 12,030.89. These are paired forecast replays and cannot establish leaderboard gains.
 
-The final 15-window run took 125.87 seconds. It generated all required rows in official order and scheduled 1,908 feeder-hours off with zero deliberate critical shedding. No leaderboard entry was submitted. The released checkpoint, API reference outputs, model card and submission ZIP are synchronized in the Desktop project. **All three loose parent-Desktop CSVs are stale.** Use the files in `releases/final_submission/` or `releases/FEEDER24_submissions.zip`. The prior snapshot is backed up under `history/audit_backup/team25_followup/`.
+The final 15-window run took 125.87 seconds. It generated all required rows in official order and scheduled 1,908 feeder-hours off with zero deliberate critical shedding. No leaderboard entry was submitted. The released checkpoint, API reference outputs and model card are synchronized in the project. **All three loose parent-Desktop CSVs are stale.** Use the files in `releases/final_submission/`. Old submission bundles and backup snapshots are excluded from the current repository tree.
 
-The final suite passed 31 tests, including shuffled uploads through the real API job and export path. Seven synthetic raw-data scenarios and 100,000 perturbed predictions passed. Independently fitting all selected members from raw historical data reproduced 10,000 sampled predictions per task with maximum absolute difference zero. The complete solution archive and three-file submission archive were verified separately.
+The final suite passed 31 tests, including shuffled uploads through the real API job and export path. Seven synthetic raw-data scenarios and 100,000 perturbed predictions passed. Independently fitting all selected members from raw historical data reproduced 10,000 sampled predictions per task with maximum absolute difference zero. Final exports were validated against checksums and row contracts.
 
 Reproduce the model extension after the original rolling evaluation with `scripts/evaluate_trip_blocks.py`, `scripts/evaluate_analog.py` and `scripts/fit_audited_models.py --out artifacts/audited_models`, using the project Python. DVC includes the additional stage. The pre-existing lock records the previous full research run. Run `scripts/evaluate_observed_dispatch.py --forecast-blend` for the paired observed-hour check. The material below documents the previous audit and its then-current release.
 
@@ -71,7 +71,7 @@ Fixed row-order preservation and strengthened release checks to require ID seque
 
 The seven raw scenarios cover clean data, missing readings, mixed date formats, duplicate and rescaled meters, extreme weather, zero supply, and a mid-history meter change with timestamp jitter and unusual voltage. The released model also passed 100,000 perturbed-feature predictions. Synthetic trip labels are weakly coupled to the features and give no estimate of competition F1. A separate mutation test altered future meter and trip records, then truncated history to seven days and checked equality of target features. The release supports new dates for known feeders; its upload contract requires known feeder metadata.
 
-Reproduce the diagnostic tables with `.venv/bin/python scripts/rolling_diagnostics.py`. Use `scripts/evaluate_refinement.py` with and without `--confirmation` for paired replay. `scripts/verify_refit.py` reconstructs features from raw historical data, refits the selected ensemble members and compares their predictions to the frozen model. Run the API and rules suite with `.venv/bin/python -m unittest discover -s tests` and the standalone causality test with `.venv/bin/python tests/test_advanced.py`. Historical training runs and dispatch reports remain available as dated evidence. Pre-change files are archived in `history/audit_backup/`.
+Reproduce the diagnostic tables with `.venv/bin/python scripts/rolling_diagnostics.py`. Use `scripts/evaluate_refinement.py` with and without `--confirmation` for paired replay. `scripts/verify_refit.py` reconstructs features from raw historical data, refits the selected ensemble members and compares their predictions to the frozen model. Run the API and rules suite with `.venv/bin/python -m unittest discover -s tests` and the standalone causality test with `.venv/bin/python tests/test_advanced.py`. Final validation reports remain in `reports/`; local pre-change backup bundles are not retained.
 
 ## Final execution and synchronization
 

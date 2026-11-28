@@ -10,7 +10,6 @@ import pandas as pd
 from fastapi import FastAPI,HTTPException,UploadFile,File
 from fastapi.responses import FileResponse,JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel,Field
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -104,6 +103,9 @@ async def lifespan(app):
 
 app=FastAPI(title='FEEDER Grid Intelligence',version='1.0.0',lifespan=lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=['http://127.0.0.1:5173','http://localhost:5173'],allow_credentials=False,allow_methods=['GET','POST'],allow_headers=['Content-Type'])
+
+@app.get('/')
+def api_root():return {'service':'FEEDER API','health':'/api/health','docs':'/docs'}
 
 class RunRequest(BaseModel):
     dataset_id:str='provided'
@@ -286,6 +288,3 @@ def apply_plan(id:str):
         else:dataset=c.execute('SELECT dataset FROM jobs WHERE id=?',(saved['run_id'],)).fetchone()['dataset']
         c.execute("INSERT INTO jobs(id,kind,name,dataset,state,output,completed) VALUES (?,?,?,?,?,?,CURRENT_TIMESTAMP)",(new_id,'inference',f"{saved['station']} dispatch · {saved['margin']*100:g}% reserve",dataset,'complete',str(out)))
     return {'id':new_id,'state':'complete'}
-
-BUILD=ROOT/'frontend/dist'
-if BUILD.exists():app.mount('/',StaticFiles(directory=BUILD,html=True),name='frontend')

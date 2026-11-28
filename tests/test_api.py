@@ -13,6 +13,11 @@ class APITests(unittest.TestCase):
     def test_health_and_context(self):
         self.assertEqual(self.client.get('/api/health').json()['status'],'ok')
         self.assertEqual(len(self.client.get('/api/context').json()['stations']),5)
+    def test_backend_root_is_api_only(self):
+        response=self.client.get('/')
+        self.assertEqual(response.status_code,200)
+        self.assertEqual(response.json()['service'],'FEEDER API')
+        self.assertIn('application/json',response.headers['content-type'])
     def test_aggregate_forecast_matches_feeders(self):
         r=self.client.get('/api/overview',params={'station':'GS1','date':'2026-07-08'});self.assertEqual(r.status_code,200);d=r.json()
         self.assertEqual(len(d['hours']),24);self.assertEqual(d['summary']['critical_shed'],0)

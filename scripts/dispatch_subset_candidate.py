@@ -1,4 +1,4 @@
-"""Offline challenger retained for reproducibility of the Team 25 audit."""
+"""Offline challenger for dispatch-subset experiments."""
 import numpy as np
 
 

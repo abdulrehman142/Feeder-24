@@ -34,6 +34,5 @@
     "formulation": "compact_milp_with_replay_refinement",
     "source_sha256": "b3d149bd0c46f2d2604abcb05741248799592f7a5a2d52e4407aab6184cbf277",
     "audit": "OPTIMIZATION_REPORT.md"
-  },
-  "previous_submission": "releases/submitted_v1"
+  }
 }

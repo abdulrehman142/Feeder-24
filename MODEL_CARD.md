@@ -1,6 +1,6 @@
 # FEEDER-24 model card
 
-Team T25 • audited forecasting release • 28 November 2026
+Audited forecasting release • 28 November 2026
 
 ## Data and prediction cutoff
 

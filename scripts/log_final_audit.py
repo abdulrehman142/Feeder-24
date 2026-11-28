@@ -15,7 +15,7 @@ else:
             client.set_tag(run.info.run_id,'release','submitted-v1');client.set_tag(run.info.run_id,'selected_final_model','false')
     with mlflow.start_run(run_name='FINAL · Task C · Compact pickup-aware MILP') as run:
         run_id=run.info.run_id
-        mlflow.set_tags({'release':'final-2026-11-28','phase':'final_comparison','selected_final_model':'true','official_score_available':'false','dispatch_revision':'compact-v2','team':'T25'})
+        mlflow.set_tags({'release':'final-2026-11-28','phase':'final_comparison','selected_final_model':'true','official_score_available':'false','dispatch_revision':'compact-v2'})
         mlflow.log_params({'task':'C','official_metric':'Total Replay Cost','measurement_status':'unavailable: supplied test demand is unlabeled','optimizer':'compact pickup-aware MILP','reserve_percent':3,'test_windows':15,'selection':'development synthetic-supply / past-residual scenarios only'})
         dev=audit['development_scenario_cost'];totals=audit['all_window_forecast_totals']
         mlflow.log_metrics({'diagnostic_synthetic_replay_cost_previous':dev['original'],'diagnostic_synthetic_replay_cost_compact':dev['compact'],'forecast_replay_cost_previous':totals['cost']['previous'],'forecast_replay_cost_compact':totals['cost']['compact'],'forecast_overload_hours_previous':totals['overload_hours']['previous'],'forecast_overload_hours_compact':totals['overload_hours']['compact'],'critical_shed':0})

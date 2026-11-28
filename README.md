@@ -4,7 +4,7 @@ A React + TypeScript control room backed by FastAPI, trained demand/trip models,
 
 ## Open the app
 
-Double-click **Start.command**, then open **http://127.0.0.1:8000**. The backend serves the built React application and API together.
+Double-click **Start.command**, then open **http://127.0.0.1:5173**. The React development server runs on port 5173; the API-only FastAPI backend runs on port 8000.
 
 The opening view uses the supplied 300-frame sequence, tied to scroll progress. Browser-ready WebP derivatives load progressively with bounded decoded-frame and pending-request caches. Reduced-motion preferences receive a static frame. Original PNGs remain in `frontend/frames/` locally and are excluded from Git.
 
@@ -39,7 +39,6 @@ The current good set is frozen in:
 - Loose Desktop exports can lag a promotion. Check `reports/final_audit.json` before using them.
 - Project working results: `outputs/reference/`.
 - Frozen release: `releases/final_submission/`.
-- ZIP: `releases/FEEDER24_submissions.zip`.
 
 The project copies have identical recorded hashes. `releases/final_submission/manifest.json` links the files to the pinned model artifact stored alongside it. Later research reruns do not replace the active release. `python scripts/freeze_exports.py --desktop` validates/synchronizes that set; it refuses to silently replace frozen files with different predictions. No public leaderboard feedback was used for tuning. Submitting a new model requires an explicit reviewed promotion, not automatic replacement during experiments.
 
@@ -81,13 +80,12 @@ python -m pip install -e .
 python scripts/restore_data.py
 python scripts/restore_champion.py
 npm ci --prefix frontend --cache frontend/.npm-cache
-npm run build --prefix frontend
 python scripts/start_app.py
 ```
 
 `releases/current/` contains the selected model snapshot and checked reference outputs for a quick start. The local virtual environment, caches, database, logs and original 768 MB PNG sequence are not committed. The optimized sequence is included so the frontend builds without the original PNGs.
 
-For frontend development, run `npm run dev --prefix frontend` with FastAPI on port 8000; Vite proxies `/api`. The generated app is not a hosted cloud deployment and has no connection to physical switchgear.
+For manual development, run FastAPI on `127.0.0.1:8000` and `npm run dev --prefix frontend` on `127.0.0.1:5173`; Vite proxies `/api` requests to FastAPI. The generated app is not a hosted cloud deployment and has no connection to physical switchgear.
 
 ## Reproduce and track
 
@@ -115,7 +113,7 @@ Timestamp parsing supports naive UTC/Z meters and naive/offset PKT local logs, m
 
 Known limits: observed training weather is a proxy for forecast weather; clean demand targets are non-randomly observed; synthetic scenarios do not establish generalization; optimizer incumbents can vary under their time limits. Daily/run penalties are interpreted as deliberate shedding, pending an official scorer's clarification. No finite test suite can guarantee absence of overfitting, underfitting or all unknown evaluator failures.
 
-## Team T25 — final audit
+## Final audit
 
 The React app uses a horizontal Home/Forecast/Trip risk/Dispatch/Models/Data navigation, the supplied frame sequence, and a saved dark/light theme. Model comparisons remain in MLflow.
 

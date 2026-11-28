@@ -1,0 +1,25 @@
+{
+  "winners": {
+    "a": {
+      "task": "a",
+      "name": "block_blend",
+      "family": "Boosted ensemble with block history",
+      "n": 28588,
+      "days": 181,
+      "roc_auc": 0.7563011960950173,
+      "f1": 0.2603334094542133,
+      "run_id": "e388b70b78e1479f89c54d1d1a78dae9"
+    },
+    "b": {
+      "task": "b",
+      "name": "feeder_blend",
+      "family": "Feeder-specific boosted and ridge blend",
+      "n": 137312,
+      "days": 181,
+      "rmse_mw": 0.3514884625599034,
+      "r2": 0.9542006040258124,
+      "run_id": "2f237a1f3c2a44f8b84bd21ad60460d9"
+    }
+  },
+  "threshold": 0.14500000000000002
+}

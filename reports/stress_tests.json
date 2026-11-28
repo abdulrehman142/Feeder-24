@@ -4,74 +4,84 @@
   "scenarios": [
     {
       "name": "clean",
-      "roc_auc": 0.5207262761219595,
+      "roc_auc": 0.5220966084275437,
       "f1": 0.0,
-      "rmse_mw": 0.44327306360069424,
-      "r2": 0.8320053595273349,
-      "total_replay_cost": 3714.044509946358,
-      "overload_station_hours": 24,
+      "rmse_mw": 0.5849447236749509,
+      "r2": 0.7074619245992995,
+      "total_replay_cost": 5126.0509876448505,
+      "overload_station_hours": 51,
       "critical_shed": 0
     },
     {
       "name": "extreme_weather",
-      "roc_auc": 0.5340073529411764,
+      "roc_auc": 0.5401348039215685,
       "f1": 0.22448979591836735,
-      "rmse_mw": 1.2980219505848922,
-      "r2": -0.4385700634169414,
-      "total_replay_cost": 6093.398410542839,
-      "overload_station_hours": 34,
+      "rmse_mw": 1.4615107384419936,
+      "r2": -0.8237737738178661,
+      "total_replay_cost": 6095.522276333373,
+      "overload_station_hours": 32,
+      "critical_shed": 0
+    },
+    {
+      "name": "meter_change_and_jitter",
+      "roc_auc": 0.42986425339366513,
+      "f1": 0.0,
+      "rmse_mw": 0.9369467532445558,
+      "r2": 0.2551552656832572,
+      "total_replay_cost": 8181.820668839502,
+      "overload_station_hours": 101,
       "critical_shed": 0
     },
     {
       "name": "missing_data",
-      "roc_auc": 0.5465367965367967,
+      "roc_auc": 0.5449134199134198,
       "f1": 0.0,
-      "rmse_mw": 0.46213352564846716,
-      "r2": 0.8166228897776759,
-      "total_replay_cost": 3670.77332100878,
-      "overload_station_hours": 20,
+      "rmse_mw": 0.5658620059270753,
+      "r2": 0.7250642324837004,
+      "total_replay_cost": 4230.754703614921,
+      "overload_station_hours": 38,
       "critical_shed": 0
     },
     {
       "name": "mixed_timestamps",
-      "roc_auc": 0.46173945502053004,
+      "roc_auc": 0.4665920119447555,
       "f1": 0.0,
-      "rmse_mw": 0.5143210927614109,
-      "r2": 0.7770212287263332,
-      "total_replay_cost": 3685.513201703715,
-      "overload_station_hours": 9,
+      "rmse_mw": 0.6226124564208554,
+      "r2": 0.6732388187009805,
+      "total_replay_cost": 4291.1862264113415,
+      "overload_station_hours": 30,
       "critical_shed": 0
     },
     {
       "name": "scale_and_duplicates",
-      "roc_auc": 0.37321428571428567,
+      "roc_auc": 0.3757142857142857,
       "f1": 0.0,
-      "rmse_mw": 0.49507683554166426,
-      "r2": 0.7897922914876441,
-      "total_replay_cost": 4648.066706683566,
-      "overload_station_hours": 24,
+      "rmse_mw": 0.6080556232053458,
+      "r2": 0.6829045257911733,
+      "total_replay_cost": 4588.125704800521,
+      "overload_station_hours": 36,
       "critical_shed": 0
     },
     {
       "name": "zero_supply",
-      "roc_auc": 0.486697965571205,
+      "roc_auc": 0.4839593114241002,
       "f1": 0.0,
-      "rmse_mw": 0.5483940823893096,
-      "r2": 0.7418620984384372,
+      "rmse_mw": 0.6472844888246136,
+      "r2": 0.6403693850243641,
       "total_replay_cost": 9512.903981222838,
       "overload_station_hours": 120,
       "critical_shed": 0
     }
   ],
   "generated_rows": {
-    "classification": 960,
-    "demand": 5760
+    "classification": 1120,
+    "demand": 6720
   },
   "model_contracts": {
     "synthetic_perturbation_rows": 100000,
     "finite_nonnegative_demand": true,
     "valid_probabilities": true,
-    "seconds": 2.1330628395080566
+    "seconds": 2.98028302192688
   },
-  "seconds": 57.87346577644348
+  "seconds": 74.8643729686737
 }

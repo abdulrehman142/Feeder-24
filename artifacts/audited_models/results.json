@@ -1,0 +1,155 @@
+{
+  "winners": {
+    "a": {
+      "task": "a",
+      "name": "block_blend",
+      "family": "Boosted ensemble with block history",
+      "n": 28588,
+      "days": 181,
+      "roc_auc": 0.7563011960950173,
+      "f1": 0.2603334094542133,
+      "run_id": "e388b70b78e1479f89c54d1d1a78dae9"
+    },
+    "b": {
+      "task": "b",
+      "name": "feeder_blend",
+      "family": "Feeder-specific boosted and ridge blend",
+      "n": 137312,
+      "days": 181,
+      "rmse_mw": 0.3514884625599034,
+      "r2": 0.9542006040258124,
+      "run_id": "2f237a1f3c2a44f8b84bd21ad60460d9"
+    }
+  },
+  "comparisons": [
+    {
+      "task": "a",
+      "name": "logistic",
+      "family": "Logistic Regression",
+      "run_id": "5f068a7e7fae40fc988ac34f35d4501d",
+      "n": 28588,
+      "days": 181,
+      "roc_auc": 0.7490737424746285,
+      "f1": 0.2468565563253785
+    },
+    {
+      "task": "a",
+      "name": "xgboost",
+      "family": "XGBoost",
+      "run_id": "7ee513c180b847528a20e0a235cb053d",
+      "n": 28588,
+      "days": 181,
+      "roc_auc": 0.7348107434922216,
+      "f1": 0.24829467939972716
+    },
+    {
+      "task": "a",
+      "name": "lgb_rich",
+      "family": "LightGBM",
+      "run_id": "a90811b56b3d461aa783eae49c5792a0",
+      "n": 28588,
+      "days": 181,
+      "roc_auc": 0.7447602900174906,
+      "f1": 0.2450646698434309
+    },
+    {
+      "task": "a",
+      "name": "cat_rich",
+      "family": "CatBoost",
+      "run_id": "68db6c096ab44547801f4173e345ca91",
+      "n": 28588,
+      "days": 181,
+      "roc_auc": 0.7494783009553853,
+      "f1": 0.25407983931709766
+    },
+    {
+      "task": "a",
+      "name": "ensemble",
+      "family": "Boosted ensemble",
+      "run_id": "8441061eefbf47b79c443a774b130ae3",
+      "n": 28588,
+      "days": 181,
+      "roc_auc": 0.7538420752208742,
+      "f1": 0.25772963213721506
+    },
+    {
+      "task": "b",
+      "name": "linear",
+      "family": "Linear Regression",
+      "run_id": "0cdee9913b5c4f0d9a4db99c063c6d75",
+      "n": 137312,
+      "days": 181,
+      "rmse_mw": 0.5756567456733439,
+      "r2": 0.8771529311647119
+    },
+    {
+      "task": "b",
+      "name": "xgboost",
+      "family": "XGBoost",
+      "run_id": "56a88cf52af742a4a9d16cd6a57b27e5",
+      "n": 137312,
+      "days": 181,
+      "rmse_mw": 0.36466577453593974,
+      "r2": 0.9507021916875418
+    },
+    {
+      "task": "b",
+      "name": "lgb_direct",
+      "family": "LightGBM",
+      "run_id": "67817285cbf84d9eb0d4e43cc78d5163",
+      "n": 137312,
+      "days": 181,
+      "rmse_mw": 0.359153125038479,
+      "r2": 0.9521813951038759
+    },
+    {
+      "task": "b",
+      "name": "cat_rich",
+      "family": "CatBoost",
+      "run_id": "3251064fb2b84d978dcc2036036483c7",
+      "n": 137312,
+      "days": 181,
+      "rmse_mw": 0.3608574338615985,
+      "r2": 0.9517264858621169
+    },
+    {
+      "task": "b",
+      "name": "ensemble",
+      "family": "Boosted ensemble",
+      "run_id": "19828f5006f2462ba26f62834044d071",
+      "n": 137312,
+      "days": 181,
+      "rmse_mw": 0.3563473685888694,
+      "r2": 0.9529256085455533
+    },
+    {
+      "task": "a",
+      "name": "block_blend",
+      "family": "Boosted ensemble with block history",
+      "n": 28588,
+      "days": 181,
+      "roc_auc": 0.7563011960950173,
+      "f1": 0.2603334094542133,
+      "run_id": "e388b70b78e1479f89c54d1d1a78dae9"
+    },
+    {
+      "task": "b",
+      "name": "feeder_blend",
+      "family": "Feeder-specific boosted and ridge blend",
+      "n": 137312,
+      "days": 181,
+      "rmse_mw": 0.3514884625599034,
+      "r2": 0.9542006040258124,
+      "run_id": "2f237a1f3c2a44f8b84bd21ad60460d9"
+    }
+  ],
+  "final_experiment_id": "2",
+  "parent_run_id": "e7da7aa3318e41e4b1df6a9f4bc02f2d",
+  "test_labels_available": false,
+  "replay_score_available": false,
+  "threshold": 0.14500000000000002,
+  "model_bytes": 10897196,
+  "dispatch_formulation": "compact_milp_with_replay_refinement",
+  "historical_dispatch_run_id": "139fdc2fb9d84a7e921da0e47d66a563",
+  "oof_directory": "artifacts/audited_models/oof"
+}

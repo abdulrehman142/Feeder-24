@@ -91,6 +91,36 @@ def replay(demand,supply,weight,critical,shed):
     daily=15*int(np.maximum(counts-6,0).sum())
     return {'cost':unserved+long_cost+daily+30*violation,'unserved':unserved,'long_penalty':long_cost,'daily_penalty':daily,'critical_penalty':30*violation,'overload_hours':overload_hours}
 
+def refine_plan(demand, supply, weights, critical, plan, margin):
+    """Compare single-hour changes under nominal and reserve demand scenarios."""
+    eligible = np.argwhere(np.broadcast_to(~np.asarray(critical, bool)[:, None], plan.shape))
+    if not len(eligible):
+        return plan
+    batch = np.arange(1, len(eligible) + 1)
+    f, h = eligible.T
+    current = plan.copy()
+    for _ in range(24):
+        choices = np.repeat(current[None], len(batch) + 1, axis=0)
+        choices[batch, f, h] ^= 1
+        streak = np.zeros_like(choices[:, :, 0])
+        cost = 15 * np.maximum(choices.sum(axis=2) - 6, 0).sum(axis=1)
+        cost = cost.astype(float)
+        for hour in range(plan.shape[1]):
+            off = choices[:, :, hour]
+            weighted = demand[:, hour] * weights
+            lost = off @ weighted
+            draw = ((1-off) * demand[:, hour] * (1 + .12*np.minimum(streak,3))).sum(axis=1)
+            for factor in (1., 1.+margin):
+                cost += .5 * np.where(draw*factor > supply[hour]+1e-9, weighted.sum(), lost)
+            cost += 15 * ((streak >= 2) * off).sum(axis=1)
+            streak = (streak + 1) * off
+        best = int(cost.argmin())
+        if cost[best] >= cost[0] - 1e-9:
+            break
+        current = choices[best].copy()
+    return current
+
+
 def plan(rows,supply,margin=.08,method='milp'):
     out=[]
     for (date,station),g in rows.groupby(['date','grid_station']):
@@ -160,4 +190,6 @@ def solve_station_compact(demand, supply, weight, critical, margin=.03, seconds=
     return np.rint(result.x[:nt]).reshape(n,T).astype(int)
 
 # Selected on development scenarios; the original solver remains reproducible.
-solve_station = solve_station_compact
+def solve_station(demand, supply, weight, critical, margin=.03, seconds=2):
+    incumbent = solve_station_compact(demand, supply, weight, critical, margin, seconds)
+    return refine_plan(demand, supply, weight, critical, incumbent, margin)

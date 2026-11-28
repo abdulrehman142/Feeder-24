@@ -12,7 +12,7 @@ SEED=20261128
 
 def generate():
     rng=np.random.default_rng(SEED);meta=pd.read_csv(ROOT/'data/feeders.csv')
-    scenarios=['clean','missing_data','mixed_timestamps','scale_and_duplicates','extreme_weather','zero_supply']
+    scenarios=['clean','missing_data','mixed_timestamps','scale_and_duplicates','extreme_weather','zero_supply','meter_change_and_jitter']
     tables={name:[] for name in ['meter_readings','weather','trip_log','shedding_log','task_a_rows','task_b_rows','station_supply']};truth=[];triptruth=[];row_a=0;row_b=0
     for window,scenario in enumerate(scenarios):
         target=pd.Timestamp('2026-08-05')+pd.Timedelta(days=window*10);times=pd.date_range(target-pd.Timedelta(days=7),periods=192,freq='h')
@@ -42,6 +42,10 @@ def generate():
                 observed=0. if outage[i] else load[i]*(1+pickup[i]);voltage=0. if outage[i] else 10.85
                 if scenario=='missing_data' and rng.random()<.1:voltage=np.nan
                 if scenario=='scale_and_duplicates' and i%3==0:observed*=1000
+                if scenario=='meter_change_and_jitter':
+                    if i>=84: observed*=1000
+                    if i%11==0: voltage=4.5
+                    t=t+pd.Timedelta(minutes=i%13)
                 stamp=(t-pd.Timedelta(hours=5)).strftime('%Y-%m-%d %H:%M:%S')+('Z' if scenario=='mixed_timestamps' and i%2 else '')
                 row={'window_id':window,'feeder_id':f.feeder_id,'ts':stamp,'load':observed,'voltage_kv':voltage};tables['meter_readings'].append(row)
                 if scenario=='scale_and_duplicates' and i%19==0:tables['meter_readings'].append(dict(row))
@@ -62,7 +66,7 @@ def generate():
 
 def main():
     from sklearn.metrics import mean_squared_error,r2_score,roc_auc_score,f1_score
-    start=time.time();folder,scenarios=generate();model=ROOT/'artifacts/final_evaluation/models.pkl'
+    start=time.time();folder,scenarios=generate();model=ROOT/'releases/final_submission/models.pkl'
     if not model.exists():model=ROOT/'artifacts/history/model_comparison/models.pkl'
     outputs=predict(ROOT/'data',folder,model,OUT/'predictions',margin=.03)
     b=pd.read_csv(folder/'task_b_rows.csv').merge(outputs['b'],on='row_id').merge(pd.read_csv(OUT/'synthetic_demand_truth.csv'),on='row_id',suffixes=('_pred','_true')).merge(outputs['c'],on='row_id').merge(pd.read_csv(ROOT/'data/feeders.csv'),on='feeder_id')
@@ -81,11 +85,19 @@ def main():
     # A large feature-level robustness batch, deliberately separate from labeled evaluation.
     from feeder24.advanced_features import RICH_FEATURES
     cache=pd.read_parquet(ROOT/'cache/features.parquet');rng=np.random.default_rng(SEED)
+    artifact=load_artifact(model)
+    if artifact.get('analog_history'):
+        from feeder24.analog_demand import enrich_matches
+        cache=enrich_matches(cache)
+    if artifact.get('block_history'):
+        from feeder24.advanced_features import block_features
+        blocks,_=block_features(cache)
+        cache=cache.assign(block=cache.hour//6).merge(blocks,on=['feeder_id','date','block'],validate='many_to_one')
     matrix=cache.sample(n=100000,replace=True,random_state=SEED).reset_index(drop=True)
     for col in ['temp_c','humidity','wind_kmh','lag_1d','day_voltage']:
         mask=rng.random(len(matrix))<.08;matrix.loc[mask,col]=np.nan
     matrix['temp_c']+=rng.normal(0,3,len(matrix));matrix['humidity']=(matrix.humidity+rng.normal(0,5,len(matrix))).clip(0,100)
-    artifact=load_artifact(model);t=time.time();prob=artifact['a'].predict_proba(matrix)[:,1];demand=artifact['b'].predict(matrix)
+    t=time.time();prob=artifact['a'].predict_proba(matrix)[:,1];demand=artifact['b'].predict(matrix)
     assert np.isfinite(prob).all() and ((prob>=0)&(prob<=1)).all();assert np.isfinite(demand).all() and (demand>=0).all()
     report['model_contracts']={'synthetic_perturbation_rows':100000,'finite_nonnegative_demand':True,'valid_probabilities':True,'seconds':time.time()-t}
     report['seconds']=time.time()-start;(ROOT/'reports/stress_tests.json').write_text(json.dumps(report,indent=2))

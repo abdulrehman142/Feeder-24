@@ -11,7 +11,7 @@ def check(root,out,report=None):
     for k,(cols,rows) in specs.items():
         d=pd.read_csv(out/f'submission_{k}.csv')
         assert list(d)==cols and len(d)==len(rows) and d.row_id.is_unique
-        assert set(d.row_id)==set(rows.row_id) and np.isfinite(d).all().all()
+        assert d.row_id.equals(rows.row_id) and np.isfinite(d).all().all()
         if k=='a':assert d.trip_prob.between(0,1).all() and d.trip_flag.isin([0,1]).all()
         if k=='b':assert (d.demand_mw>=0).all()
         if k=='c':

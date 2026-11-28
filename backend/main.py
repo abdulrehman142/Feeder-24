@@ -15,7 +15,7 @@ from pydantic import BaseModel,Field
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from feeder24.optimizer import solve_station,replay
-RUNTIME=ROOT/'runtime';RUNTIME.mkdir(exist_ok=True);DB=RUNTIME/'app.sqlite';POOL=ThreadPoolExecutor(max_workers=2);LOCK=threading.Lock()
+RUNTIME=ROOT/'runtime';RUNTIME.mkdir(exist_ok=True);DB=RUNTIME/'app.sqlite';LOCK=threading.Lock()
 REQUIRED={'meter_readings.csv','weather.csv','trip_log.csv','shedding_log.csv','task_a_rows.csv','task_b_rows.csv','station_supply.csv'}
 
 def connection():
@@ -31,6 +31,8 @@ def initialize():
 def active_model():
     frozen=ROOT/'releases/final_submission/models.pkl'
     if frozen.exists():return frozen
+    audited=ROOT/'artifacts/audited_models/models.pkl'
+    if audited.exists():return audited
     final=ROOT/'artifacts/final_evaluation'
     status=final/'status.json'
     if (final/'models.pkl').exists() and status.exists() and json.loads(status.read_text()).get('state')=='complete':return final/'models.pkl'
@@ -95,8 +97,10 @@ def safe_json(value):
 
 @asynccontextmanager
 async def lifespan(app):
-    initialize();yield
-    POOL.shutdown(wait=False,cancel_futures=True)
+    initialize()
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        app.state.pool = pool
+        yield
 
 app=FastAPI(title='FEEDER Grid Intelligence',version='1.0.0',lifespan=lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=['http://127.0.0.1:5173','http://localhost:5173'],allow_credentials=False,allow_methods=['GET','POST'],allow_headers=['Content-Type'])
@@ -173,7 +177,7 @@ def create_run(body:RunRequest):
         temp=snapshots/(digest+'.tmp');shutil.copy2(model,temp);temp.replace(snapshot)
     reserve_path=ROOT/'artifacts/margin/selection.json';margin=float(json.loads(reserve_path.read_text()).get('margin',.03)) if reserve_path.exists() else .03
     (out/'model_info.json').write_text(json.dumps({'sha256':digest,'artifact':model.name,'margin':margin}))
-    POOL.submit(execute_job,id,[sys.executable,'-u','-m','feeder24.pipeline','predict','--data','data','--folder',str(folder),'--models',str(snapshot),'--margin',str(margin),'--output',str(out)])
+    app.state.pool.submit(execute_job,id,[sys.executable,'-u','-m','feeder24.pipeline','predict','--data','data','--folder',str(folder),'--models',str(snapshot),'--margin',str(margin),'--output',str(out)])
     return {'id':id,'state':'queued'}
 
 @app.get('/api/jobs/{id}')
@@ -250,7 +254,7 @@ def benchmark():
         active=c.execute("SELECT id FROM jobs WHERE kind='benchmark' AND state IN ('queued','running')").fetchone()
         if active:raise HTTPException(409,'A model comparison is already running.')
         id=uuid.uuid4().hex;c.execute('INSERT INTO jobs(id,kind,name,state) VALUES (?,?,?,?)',(id,'benchmark','Model family comparison','queued'))
-    POOL.submit(execute_job,id,[sys.executable,'-u','-m','feeder24.final_evaluation'])
+    app.state.pool.submit(execute_job,id,[sys.executable,'-u','-m','feeder24.final_evaluation'])
     return {'id':id,'state':'queued'}
 
 @app.get('/api/runs/{id}/export/{task}')

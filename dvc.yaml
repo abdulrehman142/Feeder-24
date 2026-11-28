@@ -44,8 +44,25 @@ stages:
           cache: false
       - artifacts/margin/selection.json:
           cache: false
+  audited_forecasts:
+    cmd: >-
+      .venv/bin/python scripts/evaluate_trip_blocks.py &&
+      .venv/bin/python scripts/evaluate_analog.py &&
+      .venv/bin/python scripts/fit_audited_models.py --out artifacts/audited_models
+    deps:
+      - artifacts/final_evaluation
+      - cache/features.parquet
+      - data/train/task_a_labels.csv
+      - src/feeder24/analog_demand.py
+      - src/feeder24/advanced_features.py
+      - src/feeder24/experiment_models.py
+      - scripts/evaluate_trip_blocks.py
+      - scripts/evaluate_analog.py
+      - scripts/fit_audited_models.py
+    outs:
+      - artifacts/audited_models
   predict:
-    cmd: .venv/bin/python -m feeder24.pipeline predict --data data --folder data/test --models artifacts/final_evaluation/models.pkl --output outputs/latest
+    cmd: .venv/bin/python -m feeder24.pipeline predict --data data --folder data/test --models artifacts/audited_models/models.pkl --output outputs/latest
     deps:
       - data
       - src/feeder24/pipeline.py
@@ -53,7 +70,8 @@ stages:
       - src/feeder24/experiment_models.py
       - src/feeder24/serialization.py
       - src/feeder24/optimizer.py
-      - artifacts/final_evaluation/models.pkl
+      - artifacts/audited_models/models.pkl
+      - src/feeder24/analog_demand.py
       - artifacts/margin/selection.json
     outs:
       - outputs/latest

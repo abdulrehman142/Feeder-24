@@ -40,7 +40,7 @@ def clean(root, folder, window=None,tables=None):
     if window is not None:
         tables={n:(d[d.window_id==window].drop(columns='window_id') if 'window_id' in d else d.copy()) for n,d in tables.items()}
     m=tables['meter_readings']; w=tables['weather']; sh=tables['shedding_log']; tr=tables['trip_log']
-    m['time']=meter_time(m.ts)
+    m['time']=meter_time(m.ts).dt.floor('h')
     w['time']=local_time(w.ts_local)
     duplicate_weather=int(w.duplicated('time').sum())
     for col in WX:w[col]=pd.to_numeric(w[col],errors='coerce').replace([np.inf,-np.inf],np.nan)
@@ -72,6 +72,13 @@ def clean(root, folder, window=None,tables=None):
     pickup={f:np.zeros(len(times),bool) for f in meta.feeder_id}
     bad=0
     for f,s,e,kind in intervals:
+        if pd.isna(s) or f not in flags:
+            raise ValueError('Outage logs require a known feeder and a start time.')
+        if pd.isna(e):
+            # An open trip has no observed restoration or pickup yet.
+            if kind != 'trip':
+                raise ValueError('Scheduled outages require an end time.')
+            e=times[-1]+pd.Timedelta(hours=1)
         if e<=s: bad+=1;continue
         # Any overlap excludes target; restoration and next hour excluded as pickup/typing buffer.
         lo=max(0,int((s.floor('h')-times[0]).total_seconds()//3600))
@@ -198,9 +205,15 @@ def validate_window(br,ar,tables,supply,metadata):
     if pd.to_datetime(ar.date).min()!=cutoff:raise ValueError('Trip and demand rows must have the same target day.')
     raw=tables['meter_readings'];time=meter_time(raw.ts)
     if not ((time>=begin)&(time<cutoff)).all():raise ValueError('Meter timestamps must stay within the seven days before the target day.')
+    trip_starts=local_time(tables['trip_log'].trip_time)
+    schedules=tables['shedding_log']
+    shed_starts=date_parse(schedules.date)+clock_delta(schedules.start_time)
+    if not trip_starts.lt(cutoff).all() or not shed_starts.lt(cutoff).all():
+        raise ValueError('Outage history must start before the target day.')
     wx=local_time(tables['weather'].ts_local)
     if not ((wx>=begin)&(wx<cutoff+pd.Timedelta(days=1))).all():raise ValueError('Weather timestamps must stay within this window.')
-    if wx[wx>=cutoff].dt.hour.nunique()!=24:raise ValueError('The target day needs 24 forecast-weather hours.')
+    if 'source' in tables['weather'] and not tables['weather'].loc[wx>=cutoff,'source'].eq('forecast').all():raise ValueError('Target-day weather must be forecast data.')
+    if set(wx[wx>=cutoff])!=set(pd.date_range(cutoff,periods=24,freq='h')):raise ValueError('The target day needs 24 forecast-weather hours.')
     if not supply.hour.isin(range(24)).all() or pd.to_datetime(supply.date).nunique()!=1 or pd.to_datetime(supply.date).min()!=cutoff or set(supply.grid_station)!=set(metadata.grid_station) or supply.duplicated(['grid_station','hour']).any() or not supply.groupby('grid_station').hour.nunique().eq(24).all():raise ValueError('Every station needs 24 unique supply hours.')
     available=pd.to_numeric(supply.available_mw,errors='coerce')
     if not np.isfinite(available).all() or (available<0).any():raise ValueError('Station supply must be finite and nonnegative.')
@@ -215,7 +228,7 @@ def predict(root,folder,models,out,margin=None):
     advanced=artifact.get('version')==2
     if margin is None:
         margin_path=Path(models).parent.parent/'margin/selection.json'
-        margin=float(json.loads(margin_path.read_text())['margin']) if advanced and margin_path.exists() else .08
+        margin=float(json.loads(margin_path.read_text())['margin']) if advanced and margin_path.exists() else (.03 if advanced else .08)
     ra=read(folder/'task_a_rows.csv');rb=read(folder/'task_b_rows.csv');supply=read(folder/'station_supply.csv')
     aa=[];bb=[];cc=[];audits={}
     input_tables={n:read(folder/(n+'.csv')) for n in ['meter_readings','weather','shedding_log','trip_log']}
@@ -239,6 +252,14 @@ def predict(root,folder,models,out,margin=None):
         raw=window_tables['meter_readings']
         assert (meter_time(raw.ts)<cutoff).all(),'Target meters present'
         az=a_frame(m,ar) if advanced else trip_frame(m,ar);bz=br.merge(m,on=['feeder_id','date','hour'],how='left',validate='one_to_one')
+        if artifact.get('block_history'):
+            from .advanced_features import block_features
+            block_history,_=block_features(m)
+            az=az.merge(block_history,on=['feeder_id','date','block'],how='left',validate='one_to_one')
+        if artifact.get('analog_history'):
+            from .analog_demand import enrich_matches
+            analog=enrich_matches(m)
+            bz=bz.merge(analog[['feeder_id','date','hour','matched_load']],on=['feeder_id','date','hour'],how='left',validate='one_to_one')
         prob=artifact['a'].predict_proba(az if advanced else X(az))[:,1]
         aa.append(pd.DataFrame({'row_id':ar.row_id.to_numpy(),'trip_prob':prob,'trip_flag':(prob>=artifact['threshold']).astype(int)}))
         if advanced:p=artifact['b'].predict(bz)
@@ -248,8 +269,10 @@ def predict(root,folder,models,out,margin=None):
         print('predicted window',wid,flush=True)
     outputs={'a':pd.concat(aa),'b':pd.concat(bb),'c':pd.concat(cc)}
     for key,d in outputs.items():
-        d=d.sort_values('row_id'); expected=ra if key=='a' else rb
+        expected=ra if key=='a' else rb
         assert len(d)==len(expected) and d.row_id.is_unique and set(d.row_id)==set(expected.row_id)
+        d=d.set_index('row_id').loc[expected.row_id].reset_index()
+        outputs[key]=d
         assert np.isfinite(d.select_dtypes('number')).all().all()
         if key=='a':
             assert d.trip_prob.between(0,1).all() and d.trip_flag.isin([0,1]).all()
@@ -266,6 +289,6 @@ def predict(root,folder,models,out,margin=None):
     return outputs
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('command',choices=['train','predict']);p.add_argument('--data',default='data');p.add_argument('--folder');p.add_argument('--output',default='artifacts');p.add_argument('--models',default='artifacts/model_comparison/models.pkl');p.add_argument('--margin',type=float,default=None);args=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('command',choices=['train','predict']);p.add_argument('--data',default='data');p.add_argument('--folder');p.add_argument('--output',default='artifacts');p.add_argument('--models',default='releases/final_submission/models.pkl');p.add_argument('--margin',type=float,default=None);args=p.parse_args()
     if args.command=='train':train(args.data,args.output)
     else:predict(args.data,args.folder or str(Path(args.data)/'test'),args.models,args.output,args.margin)

@@ -1,0 +1,13 @@
+{
+  "a": {
+    "fit_rows": 75480,
+    "compared": 10000,
+    "max_absolute_difference": 0.0
+  },
+  "b": {
+    "fit_rows": 355601,
+    "compared": 10000,
+    "max_absolute_difference": 0.0
+  },
+  "seconds": 184.58216004198766
+}
